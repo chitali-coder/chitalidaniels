@@ -1,0 +1,22 @@
+const projects = [
+  {
+    name: "Client Retention & Sales Growth – Safaricom PLC",
+    description:
+      "Built and managed a portfolio of 50+ clients through proactive outreach and site visits. Implemented follow-up strategies that increased customer retention by 20% and conversions by 15%. Conducted real estate market research to align sales tactics with Nairobi market trends.",
+    stack: ["CRM", "Market Research", "Client Relationship Management", "Sales Strategy"],
+  },
+  {
+    name: "Digital Brand Visibility Campaign – Drew Marketing Solutions",
+    description:
+      "Designed and executed social media campaigns that increased Instagram engagement by 10%. Launched a targeted marketing initiative reaching 1,000+ clients, significantly boosting brand awareness and lead generation for real estate services.",
+    stack: ["Social Media Marketing", "Content Creation", "Campaign Analytics", "Digital Outreach"],
+  },
+  {
+    name: "Consistent Sales Excellence",
+    description:
+      "Exceeded monthly sales targets for 6 consecutive months through strategic planning, client engagement, and data-driven follow-ups. Achieved over 90% client retention rate by prioritizing satisfaction and personalized service in competitive Nairobi markets.",
+    stack: ["Performance Tracking", "Negotiation", "Customer Service", "Lead Conversion"],
+  },
+];
+
+export default projects;
