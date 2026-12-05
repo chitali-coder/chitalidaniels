@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+BUILD SUMMARY — CHITALI DANIELS PORTFOLIO
+(1) CONTACT FORM DELIVERY METHOD: Client-side validated form with mailto: fallback to chitalid6@gmail.com + localStorage enquiry log. Ready to connect to Formspree/EmailJS by pasting endpoint in CONFIG.FORMSPREEE_ENDPOINT (see script). No backend required, no paid service. Validation + success/error toasts included.
+(2) PLACEHOLDERS TO REPLACE BEFORE LAUNCH:
+  - CV: Button generates a clean PDF via jsPDF now; replace with final file at /chitali-daniels-cv.pdf by setting CONFIG.CV_FILE_URL (script will prefer file if exists).
+  - LinkedIn: CONFIG.LINKEDIN_URL is empty → buttons show documented toast. Paste real URL to activate.
+  - Portrait: Hero uses premium monogram placeholder (no fictional photo generated). Replace .portrait-slot with real portrait <img>.
+  - Certifications: Dashed editable placeholder only (Salesforce/HubSpot examples). Add real certs when supplied.
+(3) NOT IMPLEMENTED / WHY:
+  - No fake testimonials, screenshots, stats or endorsements (per brief: invent nothing).
+  - No backend database (kept free/static-friendly; Formspree-ready instead).
+  - No dark mode (kept to minimalist light premium brief).
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chitali Daniels — Sales & Marketing Professional in Nairobi, Kenya</title>
+<meta name="description" content="Chitali Daniels is a Sales & Marketing Professional in Nairobi, Kenya helping businesses with sales strategy, business development, digital marketing and lead generation. Experience with Safaricom PLC and Drew Marketing Solutions.">
+<meta name="keywords" content="Chitali Daniels, Sales Nairobi, Marketing Kenya, Lead Generation, Business Development, Digital Marketing Nairobi, Safaricom, Drew Marketing Solutions">
+<meta name="author" content="Chitali Daniels">
+<meta property="og:title" content="Chitali Daniels — Sales & Marketing Professional | Nairobi, Kenya">
+<meta property="og:description" content="Driving Growth Through Relationships & Results. Sales Strategy | Business Development | Digital Marketing | Lead Generation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F9D58'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='800' fill='white' text-anchor='middle'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#17212B',
+        emeraldbrand: '#0F9D58',
+        emeralddark: '#0B7A45',
+        mist: '#F8FAFC',
+        muted: '#64748B',
+        line: '#E6EBF0'
+      },
+      fontFamily: {
+        jakarta: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        inter: ['Inter', 'sans-serif']
+      },
+      boxShadow: {
+        soft: '0 8px 30px rgba(23,33,43,0.07)',
+        card: '0 12px 40px rgba(23,33,43,0.08)',
+        lift: '0 20px 50px rgba(15,157,88,0.14)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  *{ -webkit-tap-highlight-color:transparent; }
+  html{ scroll-behavior:smooth; scroll-padding-top:88px; }
+  body{ font-family:'Inter',sans-serif; color:#17212B; background:#fff; overflow-x:hidden; }
+  h1,h2,h3,h4{ font-family:'Plus Jakarta Sans',sans-serif; }
+  ::selection{ background:#0F9D58; color:#fff; }
+  .grid-bg{
+    background-image: linear-gradient(to right, rgba(23,33,43,0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(23,33,43,0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 40%, transparent 75%);
+  }
+  .dot-pattern{ background-image: radial-gradient(rgba(15,157,88,.18) 1.5px, transparent 1.5px); background-size: 18px 18px; }
+  .reveal{ opacity:0; transform:translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible{ opacity:1; transform:none; }
+  .reveal-delay-1{ transition-delay:.12s } .reveal-delay-2{ transition-delay:.22s } .reveal-delay-3{ transition-delay:.32s }
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:#0F9D58; border-radius:99px; transition:width .3s ease; }
+  .nav-link:hover::after,.nav-link.active::after{ width:100%; }
+  .nav-link.active{ color:#0F9D58; }
+  .btn-primary{ background:#0F9D58; color:#fff; transition:all .3s ease; box-shadow:0 10px 24px rgba(15,157,88,.28); }
+  .btn-primary:hover{ background:#0B7A45; transform:translateY(-2px); box-shadow:0 16px 32px rgba(15,157,88,.32); }
+  .btn-dark{ background:#17212B; color:#fff; transition:all .3s ease; }
+  .btn-dark:hover{ background:#0F9D58; transform:translateY(-2px); }
+  .btn-outline{ border:1.5px solid #E6EBF0; background:#fff; transition:all .3s ease; }
+  .btn-outline:hover{ border-color:#0F9D58; color:#0F9D58; transform:translateY(-2px); box-shadow:0 10px 24px rgba(23,33,43,.08); }
+  .card-hover{ transition:all .4s cubic-bezier(.22,1,.36,1); }
+  .card-hover:hover{ transform:translateY(-6px); box-shadow:0 20px 50px rgba(23,33,43,.10); border-color:rgba(15,157,88,.35); }
+  .float-slow{ animation: floatY 6s ease-in-out infinite; }
+  .float-slower{ animation: floatY 8s ease-in-out infinite; }
+  @keyframes floatY{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-12px) } }
+  .pulse-dot{ position:relative; }
+  .pulse-dot::before{ content:''; position:absolute; inset:-4px; border-radius:99px; background:rgba(15,157,88,.25); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%{ transform:scale(.8); opacity:1 } 100%{ transform:scale(1.6); opacity:0 } }
+  .marquee-track{ display:flex; gap:3rem; animation:marquee 22s linear infinite; width:max-content; }
+  @keyframes marquee{ to{ transform:translateX(-50%) } }
+  .timeline-line{ background:linear-gradient(to bottom, #0F9D58, #E6EBF0); }
+  .tag{ transition:all .25s ease; }
+  .tag:hover{ background:#0F9D58; color:#fff; border-color:#0F9D58; transform:translateY(-1px); }
+  .enquiry-pill input{ display:none; }
+  .enquiry-pill span{ transition:all .25s ease; }
+  .enquiry-pill input:checked + span{ background:#17212B; color:#fff; border-color:#17212B; box-shadow:0 8px 20px rgba(23,33,43,.18); }
+  .enquiry-pill span:hover{ border-color:#0F9D58; color:#0F9D58; }
+  .enquiry-pill input:checked + span:hover{ color:#fff; }
+  .modal-backdrop{ background:rgba(23,33,43,.55); backdrop-filter:blur(8px); }
+  .modal-panel{ animation: modalIn .45s cubic-bezier(.22,1,.36,1); }
+  @keyframes modalIn{ from{ opacity:0; transform:translateY(30px) scale(.98) } to{ opacity:1; transform:none } }
+  #toast-wrap{ position:fixed; bottom:24px; right:24px; z-index:100; display:flex; flex-direction:column; gap:12px; max-width:min(92vw,380px); }
+  .toast{ animation: toastIn .45s cubic-bezier(.22,1,.36,1); }
+  @keyframes toastIn{ from{ opacity:0; transform:translateX(30px) } to{ opacity:1; transform:none } }
+  .input-field{ transition:all .25s ease; }
+  .input-field:focus{ border-color:#0F9D58; box-shadow:0 0 0 4px rgba(15,157,88,.12); outline:none; }
+  .input-error{ border-color:#EF4444 !important; box-shadow:0 0 0 4px rgba(239,68,68,.10) !important; }
+  .counter-card{ position:relative; overflow:hidden; }
+  .counter-card::after{ content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#0F9D58, #34d399); transform:scaleX(0); transform-origin:left; transition:transform .6s ease; }
+  .counter-card:hover::after{ transform:scaleX(1); }
+  .case-visual{ position:relative; overflow:hidden; }
+  .case-visual::before{ content:''; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%, rgba(255,255,255,.35), transparent 50%); }
+  .expand-btn{ transition:all .3s ease; }
+  .group:hover .expand-btn{ background:#0F9D58; color:#fff; border-color:#0F9D58; }
+  #progress-bar{ transform-origin:left; }
+  .check-item svg{ flex-shrink:0; }
+  @media (max-width:640px){ .marquee-track{ gap:1.5rem; } }
+  :focus-visible{ outline:2px solid #0F9D58; outline-offset:3px; border-radius:6px; }
+  .no-scrollbar::-webkit-scrollbar{ display:none } .no-scrollbar{ scrollbar-width:none }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Scroll progress -->
+<div class="fixed top-0 left-0 right-0 h-[3px] bg-transparent z-[60]">
+  <div id="progress-bar" class="h-full w-full bg-emeraldbrand scale-x-0"></div>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-xl border-b border-line">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between" aria-label="Main navigation">
+    <a href="#home" class="flex items-center gap-3 group">
+      <span class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center font-jakarta font-800 font-extrabold text-lg group-hover:bg-emeraldbrand transition-colors">C<span class="text-emeraldbrand group-hover:text-white transition-colors">.</span></span>
+      <span class="leading-tight">
+        <span class="block font-jakarta font-extrabold tracking-tight text-[15px] sm:text-base">CHITALI DANIELS</span>
+        <span class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium">Sales & Marketing</span>
+      </span>
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-[14px] font-medium text-ink/80">
+      <a href="#about" class="nav-link hover:text-ink" data-nav="about">About</a>
+      <a href="#achievements" class="nav-link hover:text-ink" data-nav="achievements">Results</a>
+      <a href="#experience" class="nav-link hover:text-ink" data-nav="experience">Experience</a>
+      <a href="#work" class="nav-link hover:text-ink" data-nav="work">Work</a>
+      <a href="#services" class="nav-link hover:text-ink" data-nav="services">Services</a>
+      <a href="#skills" class="nav-link hover:text-ink" data-nav="skills">Skills</a>
+      <a href="#contact" class="nav-link hover:text-ink" data-nav="contact">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-3">
+      <button onclick="downloadCV()" class="btn-outline text-[13.5px] font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CV
+      </button>
+      <a href="#contact" class="btn-primary text-[13.5px] font-semibold px-5 py-2.5 rounded-xl">Let's Work Together</a>
+    </div>
+    <button id="menu-btn" class="lg:hidden w-11 h-11 rounded-xl border border-line flex items-center justify-center" aria-label="Open menu" aria-expanded="false">
+      <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg id="menu-icon-close" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </nav>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-line bg-white/95 backdrop-blur-xl">
+    <div class="px-6 py-6 flex flex-col gap-1 text-[15px] font-medium">
+      <a href="#about" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">About <span class="text-muted">→</span></a>
+      <a href="#achievements" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">Results <span class="text-muted">→</span></a>
+      <a href="#experience" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">Experience <span class="text-muted">→</span></a>
+      <a href="#work" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">Selected Work <span class="text-muted">→</span></a>
+      <a href="#services" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">Services <span class="text-muted">→</span></a>
+      <a href="#skills" class="mobile-link py-3 border-b border-line/70 flex justify-between items-center">Skills <span class="text-muted">→</span></a>
+      <a href="#contact" class="mobile-link py-3 flex justify-between items-center">Contact <span class="text-muted">→</span></a>
+      <div class="flex gap-3 pt-4">
+        <button onclick="downloadCV()" class="btn-outline flex-1 py-3 rounded-xl font-semibold text-sm">Download CV</button>
+        <a href="#contact" class="mobile-link btn-primary flex-1 py-3 rounded-xl font-semibold text-sm text-center">Hire Me</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative pt-[130px] sm:pt-[150px] pb-10 sm:pb-16 overflow-hidden">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-emeraldbrand/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute top-64 -left-40 w-[420px] h-[420px] rounded-full bg-ink/[0.04] blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[1.15fr_.85fr] gap-12 lg:gap-10 items-center">
+    <!-- Left -->
+    <div class="reveal visible">
+      <div class="inline-flex items-center gap-2.5 bg-white border border-line rounded-full pl-2 pr-4 py-1.5 shadow-soft mb-6">
+        <span class="flex items-center gap-1.5 bg-emeraldbrand/10 text-emeraldbrand text-[12px] font-semibold px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emeraldbrand pulse-dot"></span> Available
+        </span>
+        <span class="text-[13px] text-muted font-medium">Open to roles & freelance projects</span>
+      </div>
+
+      <p class="text-[13px] font-bold tracking-[0.22em] text-emeraldbrand mb-3">CHITALI DANIELS — NAIROBI, KENYA</p>
+      <h1 class="text-[42px] sm:text-[56px] lg:text-[62px] leading-[1.04] font-extrabold tracking-tight mb-5">
+        Sales & Marketing<br>
+        <span class="text-emeraldbrand">Professional</span> <span class="text-ink/25 font-medium">|</span><br class="sm:hidden">
+        <span class="text-[26px] sm:text-[32px] lg:text-[34px] font-bold text-ink/90 leading-snug block mt-2">Driving Growth Through Relationships & Results.</span>
+      </h1>
+      <p class="text-[16.5px] sm:text-[17.5px] leading-relaxed text-muted max-w-xl mb-4">
+        I help businesses identify growth opportunities, connect with customers and strengthen their market presence through strategic sales, effective marketing and meaningful customer relationships.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold text-ink/70 mb-7">
+        <span>Sales Strategy</span><span class="text-emeraldbrand">•</span>
+        <span>Business Development</span><span class="text-emeraldbrand">•</span>
+        <span>Digital Marketing</span><span class="text-emeraldbrand">•</span>
+        <span>Lead Generation</span>
+      </div>
+      <div class="flex items-center gap-2 text-[14px] text-muted mb-8">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="font-medium">Based in <strong class="text-ink">Nairobi, Kenya</strong> — working with teams across Kenya & remotely</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-10">
+        <a href="#work" class="btn-primary px-7 py-4 rounded-xl font-semibold text-[15px] flex items-center justify-center gap-2">
+          Explore My Work
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#contact" class="btn-dark px-7 py-4 rounded-xl font-semibold text-[15px] flex items-center justify-center gap-2">
+          Let's Work Together
+        </a>
+        <button onclick="downloadCV()" class="btn-outline px-7 py-4 rounded-xl font-semibold text-[15px] flex items-center justify-center gap-2">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download My CV
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-[13px]">
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-2">
+            <span class="w-8 h-8 rounded-full bg-ink text-white text-[11px] font-bold flex items-center justify-center border-2 border-white">S</span>
+            <span class="w-8 h-8 rounded-full bg-emeraldbrand text-white text-[11px] font-bold flex items-center justify-center border-2 border-white">D</span>
+          </div>
+          <span class="text-muted"><strong class="text-ink">2 organisations</strong> — Safaricom PLC & Drew Marketing</span>
+        </div>
+        <div class="hidden sm:block w-px h-6 bg-line"></div>
+        <div class="flex items-center gap-2 text-muted">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong class="text-ink">1,000+ clients</strong> reached via campaigns</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right visual -->
+    <div class="relative reveal visible">
+      <div class="absolute inset-0 dot-pattern rounded-3xl opacity-60 translate-x-4 translate-y-4"></div>
+      <div class="portrait-slot relative bg-white border border-line rounded-3xl shadow-card overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-emeraldbrand via-emeraldbrand to-ink"></div>
+        <div class="p-7 sm:p-8">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-[92px] h-[92px] rounded-2xl bg-ink text-white flex items-center justify-center font-jakarta font-extrabold text-[34px] tracking-tight relative overflow-hidden">
+              <span class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 30% 20%, #0F9D58 0, transparent 60%), radial-gradient(circle at 80% 90%, #0F9D58 0, transparent 50%)"></span>
+              <span class="relative">C<span class="text-emeraldbrand">D</span></span>
+            </div>
+            <span class="text-[11px] font-bold tracking-wider uppercase bg-mist border border-line px-3 py-1.5 rounded-full text-muted">Portrait • Coming soon</span>
+          </div>
+          <h3 class="font-extrabold text-[22px] tracking-tight">Chitali Daniels</h3>
+          <p class="text-[13.5px] text-emeraldbrand font-semibold mb-1">Sales & Marketing Professional</p>
+          <p class="text-[13px] text-muted flex items-center gap-1.5 mb-6">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nairobi, Kenya
+          </p>
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-mist rounded-xl p-3 text-center border border-line">
+              <p class="font-extrabold text-[19px] text-ink">50+</p><p class="text-[11px] text-muted font-medium leading-tight">Qualified leads</p>
+            </div>
+            <div class="bg-mist rounded-xl p-3 text-center border border-line">
+              <p class="font-extrabold text-[19px] text-ink">90%+</p><p class="text-[11px] text-muted font-medium leading-tight">Client retention</p>
+            </div>
+            <div class="bg-mist rounded-xl p-3 text-center border border-line">
+              <p class="font-extrabold text-[19px] text-ink">1K+</p><p class="text-[11px] text-muted font-medium leading-tight">Clients reached</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 bg-ink text-white rounded-xl p-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldbrand pulse-dot shrink-0 ml-1"></span>
+            <p class="text-[13px] font-medium">Available for <strong>full-time roles</strong> & <strong>freelance support</strong></p>
+          </div>
+        </div>
+      </div>
+      <!-- Floating cards -->
+      <div class="absolute -left-4 sm:-left-8 top-10 float-slow bg-white border border-line rounded-2xl shadow-card px-4 py-3 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-emeraldbrand/10 flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </span>
+        <span><strong class="block text-[15px] leading-none">+15%</strong><span class="text-[11.5px] text-muted">Audience engagement</span></span>
+      </div>
+      <div class="absolute -right-3 sm:-right-6 bottom-16 float-slower bg-white border border-line rounded-2xl shadow-card px-4 py-3 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-ink flex items-center justify-center">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span><strong class="block text-[15px] leading-none">+10%</strong><span class="text-[11.5px] text-muted">Instagram growth</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-14">
+    <div class="bg-mist border border-line rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[12px] font-bold tracking-[0.18em] uppercase text-muted">Professional experience with</p>
+      <div class="flex items-center gap-8 sm:gap-12">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center font-extrabold text-sm">S</span>
+          <span class="font-jakarta font-bold text-[15px]">Safaricom PLC</span>
+        </div>
+        <span class="w-px h-8 bg-line hidden sm:block"></span>
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-lg bg-emeraldbrand text-white flex items-center justify-center font-extrabold text-sm">D</span>
+          <span class="font-jakarta font-bold text-[15px]">Drew Marketing Solutions</span>
+        </div>
+      </div>
+      <a href="#experience" class="text-[13.5px] font-semibold text-emeraldbrand hover:underline flex items-center gap-1">View experience <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+    <div class="reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4 flex items-center gap-3"><span class="w-8 h-[2px] bg-emeraldbrand inline-block"></span> About Me</p>
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold tracking-tight leading-[1.12] mb-6">Turning Business Opportunities Into <span class="text-emeraldbrand">Measurable Growth.</span></h2>
+      <div class="space-y-5 text-[15.5px] leading-relaxed text-ink/75">
+        <p><strong class="text-ink">Chitali Daniels is a Sales and Marketing professional</strong> experienced in customer acquisition, market analysis, sales enablement, digital marketing, business development and client relationship management — having worked with <strong class="text-ink">Safaricom PLC</strong> and <strong class="text-ink">Drew Marketing Solutions</strong>.</p>
+        <p>His strengths lie in identifying opportunities, generating quality leads, developing marketing strategies, strengthening customer relationships and supporting sustainable growth. He combines strategic thinking, clear communication, market understanding and technology to create practical solutions that move businesses forward.</p>
+        <p>Whether supporting a sales team to exceed targets or helping a business sharpen its market presence, Chitali brings a customer-focused, results-driven approach to every engagement.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a href="#contact" class="btn-primary px-6 py-3.5 rounded-xl font-semibold text-[14.5px]">Start a Conversation</a>
+        <button onclick="downloadCV()" class="btn-outline px-6 py-3.5 rounded-xl font-semibold text-[14.5px]">View Credentials</button>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="bg-mist border border-line rounded-3xl p-7 sm:p-9">
+        <h3 class="font-extrabold text-[19px] mb-1">Core strengths</h3>
+        <p class="text-[13.5px] text-muted mb-7">What I bring to your team or project</p>
+        <ul class="space-y-4">
+          <li class="check-item flex gap-3.5 bg-white border border-line rounded-2xl p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span><strong class="block text-[14.5px]">Opportunity identification</strong><span class="text-[13.5px] text-muted">Spotting market gaps and turning them into revenue potential.</span></span>
+          </li>
+          <li class="check-item flex gap-3.5 bg-white border border-line rounded-2xl p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span><strong class="block text-[14.5px]">Quality lead generation</strong><span class="text-[13.5px] text-muted">Targeted campaigns that deliver prospects ready to convert.</span></span>
+          </li>
+          <li class="check-item flex gap-3.5 bg-white border border-line rounded-2xl p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span><strong class="block text-[14.5px]">Marketing strategy</strong><span class="text-[13.5px] text-muted">Practical plans that strengthen visibility and engagement.</span></span>
+          </li>
+          <li class="check-item flex gap-3.5 bg-white border border-line rounded-2xl p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span><strong class="block text-[14.5px]">Customer relationships</strong><span class="text-[13.5px] text-muted">Retention-first service that encourages repeat business.</span></span>
+          </li>
+        </ul>
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <div class="bg-ink text-white rounded-2xl p-4 text-center"><p class="font-extrabold text-[20px]">3+ yrs</p><p class="text-[12px] opacity-70">Sales & Marketing</p></div>
+          <div class="bg-emeraldbrand text-white rounded-2xl p-4 text-center"><p class="font-extrabold text-[20px]">2</p><p class="text-[12px] opacity-80">Organisations served</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section id="achievements" class="py-20 sm:py-24 bg-mist border-y border-line relative overflow-hidden">
+  <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-emeraldbrand/10 blur-3xl rounded-full pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Professional Achievements</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">Results That Speak for Themselves</h2>
+      <p class="text-muted text-[15.5px]">Verified outcomes from targeted sales campaigns, relationship management and digital marketing initiatives.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div class="counter-card reveal bg-white border border-line rounded-2xl p-7 card-hover">
+        <span class="w-11 h-11 rounded-xl bg-emeraldbrand/10 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <p class="font-extrabold text-[44px] leading-none tracking-tight"><span class="counter" data-target="50" data-suffix="+">0+</span></p>
+        <p class="text-[14px] text-muted mt-3 leading-relaxed">Qualified <strong class="text-ink">leads generated</strong> through targeted sales campaigns.</p>
+      </div>
+      <div class="counter-card reveal reveal-delay-1 bg-white border border-line rounded-2xl p-7 card-hover">
+        <span class="w-11 h-11 rounded-xl bg-emeraldbrand/10 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <p class="font-extrabold text-[44px] leading-none tracking-tight"><span class="counter" data-target="90" data-suffix="%+">0%+</span></p>
+        <p class="text-[14px] text-muted mt-3 leading-relaxed"><strong class="text-ink">Client retention</strong> through service and relationship management.</p>
+      </div>
+      <div class="counter-card reveal reveal-delay-2 bg-white border border-line rounded-2xl p-7 card-hover">
+        <span class="w-11 h-11 rounded-xl bg-emeraldbrand/10 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <p class="font-extrabold text-[44px] leading-none tracking-tight"><span class="counter" data-target="1000" data-suffix="+" data-format="comma">0+</span></p>
+        <p class="text-[14px] text-muted mt-3 leading-relaxed"><strong class="text-ink">Clients reached</strong> through marketing campaigns, boosting visibility and sales.</p>
+      </div>
+      <div class="counter-card reveal bg-white border border-line rounded-2xl p-7 card-hover">
+        <span class="w-11 h-11 rounded-xl bg-emeraldbrand/10 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+        <p class="font-extrabold text-[44px] leading-none tracking-tight"><span class="counter" data-target="10" data-suffix="%">0%</span></p>
+        <p class="text-[14px] text-muted mt-3 leading-relaxed"><strong class="text-ink">Increase in Instagram engagement</strong> through promotional campaigns.</p>
+      </div>
+      <div class="counter-card reveal reveal-delay-1 bg-white border border-line rounded-2xl p-7 card-hover">
+        <span class="w-11 h-11 rounded-xl bg-emeraldbrand/10 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+        <p class="font-extrabold text-[44px] leading-none tracking-tight"><span class="counter" data-target="15" data-suffix="%">0%</span></p>
+        <p class="text-[14px] text-muted mt-3 leading-relaxed"><strong class="text-ink">Growth in audience engagement</strong> through strengthened social media presence.</p>
+      </div>
+      <div class="reveal reveal-delay-2 bg-ink text-white rounded-2xl p-7 flex flex-col justify-between card-hover border border-ink">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider bg-emeraldbrand/20 text-emerald-300 px-3 py-1.5 rounded-full mb-5">★ Consistent Performance</span>
+          <p class="text-[17px] leading-relaxed font-medium">Consistently <strong class="text-emerald-300">exceeded monthly sales targets</strong> through customer-focused sales strategies.</p>
+        </div>
+        <a href="#work" class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-emerald-300 hover:text-white transition-colors">See how these results were achieved <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Professional Experience</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">Where I've Made an Impact</h2>
+      <p class="text-muted text-[15.5px]">Hands-on experience across telecom sales and agency marketing — from regional activations to digital campaigns.</p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute left-[19px] sm:left-1/2 top-2 bottom-2 w-[2px] timeline-line sm:-translate-x-1/2 rounded-full"></div>
+
+      <!-- Job 1 -->
+      <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 mb-10 reveal">
+        <div class="absolute left-[11px] sm:left-1/2 top-7 w-[18px] h-[18px] rounded-full bg-emeraldbrand border-4 border-white shadow-md sm:-translate-x-1/2 z-10"></div>
+        <div class="ml-12 sm:ml-0 sm:text-right sm:pr-2">
+          <span class="inline-block text-[12px] font-bold bg-emeraldbrand/10 text-emeraldbrand px-3.5 py-1.5 rounded-full mb-3">Jan 2021 — Present</span>
+          <h3 class="font-extrabold text-[21px] tracking-tight">Sales and Marketing Personnel</h3>
+          <p class="text-[14px] font-semibold text-emeraldbrand">DREW MARKETING SOLUTIONS</p>
+          <p class="text-[13px] text-muted mt-1 flex items-center gap-1.5 sm:justify-end"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Nairobi, Kenya</p>
+        </div>
+        <div class="ml-12 sm:ml-0 mt-5 sm:mt-0">
+          <div class="bg-mist border border-line rounded-2xl p-6 sm:p-7 card-hover">
+            <ul class="space-y-3.5 text-[14px] leading-relaxed text-ink/80">
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Designed promotional campaigns that <strong>increased Instagram engagement by 10%</strong>.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Conducted outreach programmes expanding the customer base and supporting business development.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Collected customer feedback to improve marketing strategies.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Built and maintained client relationships encouraging repeat business.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Supported digital initiatives and brand visibility, contributing to <strong>15% audience engagement growth</strong>.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-[11.5px] font-semibold bg-white border border-line px-3 py-1.5 rounded-full">Digital Marketing</span>
+              <span class="text-[11.5px] font-semibold bg-white border border-line px-3 py-1.5 rounded-full">Social Media</span>
+              <span class="text-[11.5px] font-semibold bg-white border border-line px-3 py-1.5 rounded-full">Outreach</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 reveal">
+        <div class="absolute left-[11px] sm:left-1/2 top-7 w-[18px] h-[18px] rounded-full bg-ink border-4 border-white shadow-md sm:-translate-x-1/2 z-10"></div>
+        <div class="ml-12 sm:ml-0 sm:order-2">
+          <span class="inline-block text-[12px] font-bold bg-ink text-white px-3.5 py-1.5 rounded-full mb-3">Jun 2022 — Dec 2023</span>
+          <h3 class="font-extrabold text-[21px] tracking-tight">Sales and Marketing Personnel</h3>
+          <p class="text-[14px] font-semibold text-emeraldbrand">SAFARICOM PLC</p>
+          <p class="text-[13px] text-muted mt-1 flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Nairobi, Kenya</p>
+        </div>
+        <div class="ml-12 sm:ml-0 mt-5 sm:mt-0 sm:order-1 sm:text-right">
+          <div class="bg-white border border-line rounded-2xl p-6 sm:p-7 card-hover shadow-soft sm:text-left">
+            <ul class="space-y-3.5 text-[14px] leading-relaxed text-ink/80">
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Leveraged sales enablement strategies to generate <strong>50+ new leads</strong> through targeted campaigns.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Supported collections and follow-ups to encourage timely payments and strengthen client retention.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Developed and executed marketing strategies improving brand presence and supporting regional growth.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Participated in contract negotiations, ensuring alignment with customer requirements and compliance.</li>
+              <li class="flex gap-2.5"><span class="text-emeraldbrand font-bold mt-0.5">✓</span> Organised regional product activations supporting market expansion and customer engagement.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-[11.5px] font-semibold bg-mist border border-line px-3 py-1.5 rounded-full">Sales Enablement</span>
+              <span class="text-[11.5px] font-semibold bg-mist border border-line px-3 py-1.5 rounded-full">Activations</span>
+              <span class="text-[11.5px] font-semibold bg-mist border border-line px-3 py-1.5 rounded-full">Retention</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <button onclick="downloadCV()" class="btn-dark px-7 py-3.5 rounded-xl font-semibold text-[14.5px] inline-flex items-center gap-2">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Full CV (PDF)
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="work" class="py-20 sm:py-24 bg-mist border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+      <div class="max-w-xl">
+        <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4 flex items-center gap-3"><span class="w-8 h-[2px] bg-emeraldbrand inline-block"></span> Portfolio</p>
+        <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">Selected Work & Professional Contributions</h2>
+        <p class="text-muted text-[15.5px]">Four case studies drawn directly from my roles — click any card to explore the challenge, strategy and results.</p>
+      </div>
+      <div class="flex gap-2 text-[13px] font-semibold">
+        <button class="filter-btn px-4 py-2.5 rounded-full bg-ink text-white" data-filter="all">All Work</button>
+        <button class="filter-btn px-4 py-2.5 rounded-full bg-white border border-line text-ink/70 hover:border-emeraldbrand" data-filter="safaricom">Safaricom</button>
+        <button class="filter-btn px-4 py-2.5 rounded-full bg-white border border-line text-ink/70 hover:border-emeraldbrand" data-filter="drew">Drew Marketing</button>
+      </div>
+    </div>
+
+    <div id="work-grid" class="grid sm:grid-cols-2 gap-5">
+      <!-- Card 1 -->
+      <article class="project-card group reveal bg-white border border-line rounded-3xl overflow-hidden card-hover cursor-pointer" data-org="safaricom" onclick="openCase(0)">
+        <div class="case-visual h-[190px] bg-ink flex items-center justify-center relative">
+          <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1.5 rounded-full backdrop-blur">Safaricom PLC</span>
+          <span class="absolute top-4 right-4 text-[11px] font-bold bg-emeraldbrand text-white px-3 py-1.5 rounded-full">50+ New Leads</span>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+          <span class="absolute bottom-3 right-4 text-[11px] text-white/50 font-medium">Visual placeholder — no screenshot fabricated</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Sales Enablement • Lead Generation</p>
+          <h3 class="font-extrabold text-[20px] tracking-tight mb-2">Regional Lead Generation Campaign</h3>
+          <p class="text-[14px] text-muted leading-relaxed mb-5">Supported targeted campaigns and regional customer acquisition initiatives for Safaricom PLC.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold text-ink/70">Result: <strong class="text-emeraldbrand">50+ new leads</strong></span>
+            <span class="expand-btn text-[13px] font-bold border border-line px-4 py-2 rounded-full flex items-center gap-1.5">View Case Study <span>→</span></span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 2 -->
+      <article class="project-card group reveal reveal-delay-1 bg-white border border-line rounded-3xl overflow-hidden card-hover cursor-pointer" data-org="drew" onclick="openCase(1)">
+        <div class="case-visual h-[190px] bg-emeraldbrand flex items-center justify-center relative">
+          <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-1.5 rounded-full backdrop-blur">Drew Marketing Solutions</span>
+          <span class="absolute top-4 right-4 text-[11px] font-bold bg-ink text-white px-3 py-1.5 rounded-full">+10% Engagement</span>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span class="absolute bottom-3 right-4 text-[11px] text-white/60 font-medium">Visual placeholder — no screenshot fabricated</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Digital Marketing • Social Media</p>
+          <h3 class="font-extrabold text-[20px] tracking-tight mb-2">Instagram Engagement & Brand Visibility</h3>
+          <p class="text-[14px] text-muted leading-relaxed mb-5">Designed promotional campaigns improving visibility, engagement and customer acquisition.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold text-ink/70">Result: <strong class="text-emeraldbrand">+10% Instagram engagement</strong></span>
+            <span class="expand-btn text-[13px] font-bold border border-line px-4 py-2 rounded-full flex items-center gap-1.5">View Case Study <span>→</span></span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 3 -->
+      <article class="project-card group reveal bg-white border border-line rounded-3xl overflow-hidden card-hover cursor-pointer" data-org="safaricom" onclick="openCase(2)">
+        <div class="case-visual h-[190px] flex items-center justify-center relative" style="background:linear-gradient(135deg,#17212B 0%,#2a3a4d 100%)">
+          <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1.5 rounded-full backdrop-blur">Safaricom PLC</span>
+          <span class="absolute top-4 right-4 text-[11px] font-bold bg-white text-ink px-3 py-1.5 rounded-full">90%+ Retention</span>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="absolute bottom-3 right-4 text-[11px] text-white/50 font-medium">Visual placeholder — no screenshot fabricated</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Collections • Retention • CRM</p>
+          <h3 class="font-extrabold text-[20px] tracking-tight mb-2">Customer Retention & Relationship Management</h3>
+          <p class="text-[14px] text-muted leading-relaxed mb-5">Supported follow-ups, collections and relationship management to strengthen loyalty.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold text-ink/70">Result: <strong class="text-emeraldbrand">Retention above 90%</strong></span>
+            <span class="expand-btn text-[13px] font-bold border border-line px-4 py-2 rounded-full flex items-center gap-1.5">View Case Study <span>→</span></span>
+          </div>
+        </div>
+      </article>
+      <!-- Card 4 -->
+      <article class="project-card group reveal reveal-delay-1 bg-white border border-line rounded-3xl overflow-hidden card-hover cursor-pointer" data-org="drew" onclick="openCase(3)">
+        <div class="case-visual h-[190px] flex items-center justify-center relative" style="background:linear-gradient(135deg,#0F9D58 0%,#0b6b3e 100%)">
+          <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-1.5 rounded-full backdrop-blur">Drew Marketing Solutions</span>
+          <span class="absolute top-4 right-4 text-[11px] font-bold bg-white text-emeraldbrand px-3 py-1.5 rounded-full">+15% Growth</span>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="absolute bottom-3 right-4 text-[11px] text-white/60 font-medium">Visual placeholder — no screenshot fabricated</span>
+        </div>
+        <div class="p-6 sm:p-7">
+          <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Audience Growth • Campaigns</p>
+          <h3 class="font-extrabold text-[20px] tracking-tight mb-2">Audience Development & Promotional Campaigns</h3>
+          <p class="text-[14px] text-muted leading-relaxed mb-5">Contributed to campaigns, outreach and social media activities that grew the audience.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold text-ink/70">Result: <strong class="text-emeraldbrand">+15% audience engagement</strong></span>
+            <span class="expand-btn text-[13px] font-bold border border-line px-4 py-2 rounded-full flex items-center gap-1.5">View Case Study <span>→</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Services for Businesses</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">How I Can Help Your Business Grow</h2>
+      <p class="text-muted text-[15.5px]">Freelance support for teams that need practical marketing execution and customer-focused sales support.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      <div class="reveal bg-white border border-line rounded-3xl p-7 card-hover flex flex-col">
+        <span class="w-12 h-12 rounded-2xl bg-emeraldbrand flex items-center justify-center mb-6"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-2">Digital Marketing Support</h3>
+        <p class="text-[13.5px] text-muted mb-5">Build visibility and keep your brand active where customers are.</p>
+        <ul class="space-y-2.5 text-[13.5px] text-ink/75 mb-7 flex-1">
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Social media marketing</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Promotional campaign planning</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Content development</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Brand visibility & audience engagement</li>
+        </ul>
+        <button onclick="prefillService('Digital Marketing Support')" class="text-[13.5px] font-bold text-emeraldbrand hover:gap-3 gap-2 flex items-center transition-all">Enquire about this →</button>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white border border-line rounded-3xl p-7 card-hover flex flex-col">
+        <span class="w-12 h-12 rounded-2xl bg-ink flex items-center justify-center mb-6"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-2">Lead Generation & Customer Acquisition</h3>
+        <p class="text-[13.5px] text-muted mb-5">Fill your pipeline with quality prospects.</p>
+        <ul class="space-y-2.5 text-[13.5px] text-ink/75 mb-7 flex-1">
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Lead generation strategies</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Prospect identification</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Customer outreach & sales support</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Acquisition initiatives</li>
+        </ul>
+        <button onclick="prefillService('Lead Generation and Customer Acquisition')" class="text-[13.5px] font-bold text-emeraldbrand hover:gap-3 gap-2 flex items-center transition-all">Enquire about this →</button>
+      </div>
+      <div class="reveal reveal-delay-2 bg-white border border-line rounded-3xl p-7 card-hover flex flex-col relative overflow-hidden">
+        <span class="absolute top-4 right-4 text-[10.5px] font-bold bg-emeraldbrand/10 text-emeraldbrand px-2.5 py-1 rounded-full">AI-ENABLED</span>
+        <span class="w-12 h-12 rounded-2xl bg-emeraldbrand/10 border border-emeraldbrand/20 flex items-center justify-center mb-6"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L19.7 10l-5.8 1.9L12 17.7l-1.9-5.8L4.3 10l5.8-1.2L12 3z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-2">AI-Assisted Marketing</h3>
+        <p class="text-[13.5px] text-muted mb-5">Work faster with smart, practical AI workflows.</p>
+        <ul class="space-y-2.5 text-[13.5px] text-ink/75 mb-7 flex-1">
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> AI-assisted content creation</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Marketing research support</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> AI-powered content workflows</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Marketing productivity</li>
+        </ul>
+        <button onclick="prefillService('AI-Assisted Marketing')" class="text-[13.5px] font-bold text-emeraldbrand hover:gap-3 gap-2 flex items-center transition-all">Enquire about this →</button>
+      </div>
+      <div class="reveal reveal-delay-3 bg-white border border-line rounded-3xl p-7 card-hover flex flex-col">
+        <span class="w-12 h-12 rounded-2xl bg-ink flex items-center justify-center mb-6"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-2">Sales & Business Development</h3>
+        <p class="text-[13.5px] text-muted mb-5">Strategy and execution that supports growth.</p>
+        <ul class="space-y-2.5 text-[13.5px] text-ink/75 mb-7 flex-1">
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Sales strategy & development support</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> CRM & client retention strategies</li>
+          <li class="flex gap-2"><span class="text-emeraldbrand">—</span> Market research & growth planning</li>
+        </ul>
+        <button onclick="prefillService('Sales and Business Development')" class="text-[13.5px] font-bold text-emeraldbrand hover:gap-3 gap-2 flex items-center transition-all">Enquire about this →</button>
+      </div>
+    </div>
+    <div class="reveal bg-ink rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-7 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-emeraldbrand/20 blur-3xl rounded-full"></div>
+      <div class="relative text-center lg:text-left">
+        <h3 class="text-white font-extrabold text-[24px] sm:text-[30px] tracking-tight mb-2">Have a Project in Mind? Let's Talk.</h3>
+        <p class="text-white/60 text-[15px]">Tell me about your goals — I'll respond within one business day.</p>
+      </div>
+      <div class="relative flex flex-col sm:flex-row gap-3">
+        <a href="#contact" class="btn-primary px-8 py-4 rounded-xl font-semibold text-[15px] text-center">Start Your Enquiry</a>
+        <a href="tel:+254745814930" class="px-8 py-4 rounded-xl font-semibold text-[15px] text-white border border-white/20 hover:border-emeraldbrand hover:text-emerald-300 transition-all text-center">Call: +254 745 814 930</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="py-20 sm:py-24 bg-mist border-y border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Skills & Expertise</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">A Practical, Well-Rounded Toolkit</h2>
+      <p class="text-muted text-[15.5px]">Organised by capability — every skill reflects hands-on professional experience.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5 mb-6">
+      <div class="reveal bg-white border border-line rounded-3xl p-7 card-hover border-t-4 !border-t-emeraldbrand">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-10 h-10 rounded-xl bg-emeraldbrand/10 flex items-center justify-center font-extrabold text-emeraldbrand">01</span>
+          <h3 class="font-extrabold text-[17px]">Sales & Business Development</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Sales Strategy & Target Achievement</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Lead Generation</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Business Development</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Market Expansion</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Customer Acquisition</span>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 bg-white border border-line rounded-3xl p-7 card-hover border-t-4 !border-t-ink">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-10 h-10 rounded-xl bg-ink text-white flex items-center justify-center font-extrabold">02</span>
+          <h3 class="font-extrabold text-[17px]">Marketing & Digital</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Social Media Marketing</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Digital Campaigns</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Promotional Content</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Market Research</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Brand Visibility</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Audience Engagement</span>
+        </div>
+      </div>
+      <div class="reveal bg-white border border-line rounded-3xl p-7 card-hover border-t-4 !border-t-emeraldbrand">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-10 h-10 rounded-xl bg-emeraldbrand/10 flex items-center justify-center font-extrabold text-emeraldbrand">03</span>
+          <h3 class="font-extrabold text-[17px]">Client Relationships & Strategy</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">CRM</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Proposal Writing</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Negotiation</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Customer Retention</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Strategic Planning</span>
+          <span class="tag text-[13px] font-medium border border-line bg-mist px-3.5 py-2 rounded-full">Business Growth</span>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 bg-ink text-white border border-ink rounded-3xl p-7 card-hover">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-10 h-10 rounded-xl bg-emeraldbrand flex items-center justify-center font-extrabold">04</span>
+          <h3 class="font-extrabold text-[17px]">Tools & Technology</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[13px] font-medium border border-white/15 bg-white/10 px-3.5 py-2 rounded-full">Microsoft Excel</span>
+          <span class="text-[13px] font-medium border border-white/15 bg-white/10 px-3.5 py-2 rounded-full">Word</span>
+          <span class="text-[13px] font-medium border border-white/15 bg-white/10 px-3.5 py-2 rounded-full">PowerPoint</span>
+          <span class="text-[13px] font-medium border border-emeraldbrand/40 bg-emeraldbrand/20 px-3.5 py-2 rounded-full">ChatGPT</span>
+          <span class="text-[13px] font-medium border border-emeraldbrand/40 bg-emeraldbrand/20 px-3.5 py-2 rounded-full">DeepSeek</span>
+          <span class="text-[13px] font-medium border border-white/15 bg-white/10 px-3.5 py-2 rounded-full">AI-Assisted Content Creation</span>
+          <span class="text-[13px] font-medium border border-white/15 bg-white/10 px-3.5 py-2 rounded-full">CRM Tools</span>
+        </div>
+        <p class="text-[11.5px] text-white/50 mt-4">AI tools listed reflect active use in marketing workflows.</p>
+      </div>
+    </div>
+    <div class="reveal bg-white border border-line rounded-2xl px-7 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10">
+      <p class="text-[13px] font-bold uppercase tracking-wider text-muted">Languages</p>
+      <div class="flex items-center gap-8">
+        <span class="flex items-center gap-2.5 text-[14.5px] font-semibold"><span class="w-8 h-8 rounded-full bg-emeraldbrand/10 text-emeraldbrand flex items-center justify-center text-[12px] font-extrabold">EN</span> English <span class="text-emeraldbrand text-[13px] font-bold bg-emeraldbrand/10 px-2.5 py-1 rounded-full">Fluent</span></span>
+        <span class="w-px h-7 bg-line"></span>
+        <span class="flex items-center gap-2.5 text-[14.5px] font-semibold"><span class="w-8 h-8 rounded-full bg-ink text-white flex items-center justify-center text-[12px] font-extrabold">SW</span> Swahili <span class="text-emeraldbrand text-[13px] font-bold bg-emeraldbrand/10 px-2.5 py-1 rounded-full">Fluent</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Education & Development</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">Built on Strong Foundations</h2>
+      <p class="text-muted text-[15.5px]">Formal education in commerce, sales, marketing and entrepreneurship.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-5 mb-5">
+      <div class="reveal bg-mist border border-line rounded-3xl p-7 card-hover">
+        <span class="w-12 h-12 rounded-2xl bg-ink text-white flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-1">Bachelor of Commerce</h3>
+        <p class="text-[14px] font-semibold text-emeraldbrand mb-2">Sales and Marketing</p>
+        <p class="text-[14px] text-muted">Kenya College of Accountancy University</p>
+      </div>
+      <div class="reveal reveal-delay-1 bg-mist border border-line rounded-3xl p-7 card-hover">
+        <span class="w-12 h-12 rounded-2xl bg-emeraldbrand text-white flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13l1.5 8-5-3-5 3 1.5-8"/></svg></span>
+        <h3 class="font-extrabold text-[18px] mb-1">Diploma</h3>
+        <p class="text-[14px] font-semibold text-emeraldbrand mb-2">Entrepreneurship Development</p>
+        <p class="text-[14px] text-muted">The Nairobi National Polytechnic</p>
+      </div>
+    </div>
+    <div class="reveal border-2 border-dashed border-line rounded-3xl p-7 sm:p-8 text-center bg-white">
+      <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-mist border border-line text-muted px-3.5 py-1.5 rounded-full mb-4">Editable Placeholder — Future Certifications</span>
+      <h3 class="font-extrabold text-[18px] mb-2">Professional Certifications</h3>
+      <p class="text-[14px] text-muted max-w-xl mx-auto mb-5">No certifications are displayed as held until actual certificates are supplied. Planned additions may include Salesforce, HubSpot and similar credentials.</p>
+      <div class="flex flex-wrap justify-center gap-2 opacity-60">
+        <span class="text-[12.5px] font-semibold border border-dashed border-muted/40 text-muted px-4 py-2 rounded-full">e.g. Salesforce — pending</span>
+        <span class="text-[12.5px] font-semibold border border-dashed border-muted/40 text-muted px-4 py-2 rounded-full">e.g. HubSpot — pending</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-20 sm:py-24 bg-mist border-t border-line">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <p class="text-[12px] font-bold tracking-[0.2em] uppercase text-emeraldbrand mb-4">Contact & Enquiries</p>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold tracking-tight mb-4">Let's Connect and Create Opportunities</h2>
+      <p class="text-muted text-[15.5px]">Whether you're looking to recruit a Sales and Marketing professional, explore a business partnership or discuss a marketing project, I'd be happy to connect.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-6 items-start">
+      <!-- Info -->
+      <div class="space-y-4 reveal">
+        <div class="bg-ink text-white rounded-3xl p-7 sm:p-8 relative overflow-hidden">
+          <div class="absolute -right-16 -bottom-16 w-56 h-56 bg-emeraldbrand/25 blur-3xl rounded-full"></div>
+          <h3 class="font-extrabold text-[20px] mb-1 relative">Chitali Daniels</h3>
+          <p class="text-[13.5px] text-white/60 mb-6 relative">Sales & Marketing Professional • Nairobi, Kenya</p>
+          <div class="space-y-3 relative">
+            <a href="mailto:chitalid6@gmail.com" class="flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all group">
+              <span class="w-10 h-10 rounded-xl bg-emeraldbrand flex items-center justify-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <span class="min-w-0"><span class="block text-[11.5px] text-white/50 font-semibold uppercase tracking-wider">Email</span><span class="block text-[14.5px] font-semibold truncate">chitalid6@gmail.com</span></span>
+            </a>
+            <a href="tel:+254745814930" class="flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <span><span class="block text-[11.5px] text-white/50 font-semibold uppercase tracking-wider">Phone / WhatsApp</span><span class="block text-[14.5px] font-semibold">+254 745 814 930</span></span>
+            </a>
+            <button onclick="handleLinkedIn()" class="w-full flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all text-left">
+              <span class="w-10 h-10 rounded-xl bg-[#0A66C2] flex items-center justify-center shrink-0 font-extrabold text-[17px]">in</span>
+              <span class="flex-1"><span class="block text-[11.5px] text-white/50 font-semibold uppercase tracking-wider">LinkedIn</span><span class="block text-[14.5px] font-semibold">Connect on LinkedIn <span class="text-[11px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full ml-1">URL coming soon</span></span></span>
+            </button>
+          </div>
+          <div class="flex gap-2.5 mt-4 relative">
+            <button onclick="copyText('chitalid6@gmail.com','Email address copied')" class="flex-1 text-[13px] font-semibold border border-white/15 rounded-xl py-2.5 hover:border-emeraldbrand hover:text-emerald-300 transition-all">Copy Email</button>
+            <button onclick="copyText('+254745814930','Phone number copied')" class="flex-1 text-[13px] font-semibold border border-white/15 rounded-xl py-2.5 hover:border-emeraldbrand hover:text-emerald-300 transition-all">Copy Phone</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white border border-line rounded-2xl p-5 text-center">
+            <p class="font-extrabold text-[17px] text-emeraldbrand">&lt; 24 hrs</p><p class="text-[12.5px] text-muted font-medium">Typical response time</p>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-5 text-center">
+            <p class="font-extrabold text-[17px]">Nairobi, KE</p><p class="text-[12.5px] text-muted font-medium">EAT (UTC+3) • Remote OK</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal reveal-delay-1 bg-white border border-line rounded-3xl p-7 sm:p-9 shadow-soft">
+        <h3 class="font-extrabold text-[20px] mb-1">Send an Enquiry</h3>
+        <p class="text-[13.5px] text-muted mb-6">All fields are required. Your message opens in your email app addressed to Chitali — no account needed.</p>
+        <form id="contact-form" novalidate>
+          <div class="mb-5">
+            <label class="block text-[13px] font-bold mb-2.5">Enquiry Type <span class="text-emeraldbrand">*</span></label>
+            <div class="flex flex-wrap gap-2">
+              <label class="enquiry-pill cursor-pointer"><input type="radio" name="enquiryType" value="Employment / Recruitment" checked><span class="inline-block text-[13px] font-semibold border-[1.5px] border-line px-4 py-2.5 rounded-full">Employment</span></label>
+              <label class="enquiry-pill cursor-pointer"><input type="radio" name="enquiryType" value="Freelance Project"><span class="inline-block text-[13px] font-semibold border-[1.5px] border-line px-4 py-2.5 rounded-full">Freelance Project</span></label>
+              <label class="enquiry-pill cursor-pointer"><input type="radio" name="enquiryType" value="Business Partnership"><span class="inline-block text-[13px] font-semibold border-[1.5px] border-line px-4 py-2.5 rounded-full">Partnership</span></label>
+              <label class="enquiry-pill cursor-pointer"><input type="radio" name="enquiryType" value="General Enquiry"><span class="inline-block text-[13px] font-semibold border-[1.5px] border-line px-4 py-2.5 rounded-full">General</span></label>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="f-name" class="block text-[13px] font-bold mb-2">Full Name <span class="text-emeraldbrand">*</span></label>
+              <input id="f-name" type="text" placeholder="e.g. Jane Wanjiku" class="input-field w-full border-[1.5px] border-line rounded-xl px-4 py-3.5 text-[14.5px] placeholder:text-ink/30" autocomplete="name">
+              <p class="err text-[12px] text-red-500 font-medium mt-1.5 hidden">Please enter your full name.</p>
+            </div>
+            <div>
+              <label for="f-email" class="block text-[13px] font-bold mb-2">Email Address <span class="text-emeraldbrand">*</span></label>
+              <input id="f-email" type="email" placeholder="you@company.com" class="input-field w-full border-[1.5px] border-line rounded-xl px-4 py-3.5 text-[14.5px] placeholder:text-ink/30" autocomplete="email">
+              <p class="err text-[12px] text-red-500 font-medium mt-1.5 hidden">Please enter a valid email address.</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="f-subject" class="block text-[13px] font-bold mb-2">Subject <span class="text-emeraldbrand">*</span></label>
+            <input id="f-subject" type="text" placeholder="e.g. Sales Executive Role — Nairobi" class="input-field w-full border-[1.5px] border-line rounded-xl px-4 py-3.5 text-[14.5px] placeholder:text-ink/30">
+            <p class="err text-[12px] text-red-500 font-medium mt-1.5 hidden">Please add a subject (min. 4 characters).</p>
+          </div>
+          <div class="mb-6">
+            <label for="f-message" class="block text-[13px] font-bold mb-2">Message <span class="text-emeraldbrand">*</span></label>
+            <textarea id="f-message" rows="5" placeholder="Tell me about the role or project, timelines and goals..." class="input-field w-full border-[1.5px] border-line rounded-xl px-4 py-3.5 text-[14.5px] placeholder:text-ink/30 resize-y"></textarea>
+            <div class="flex justify-between items-center mt-1.5">
+              <p class="err text-[12px] text-red-500 font-medium hidden">Please write a message (min. 20 characters).</p>
+              <p class="text-[12px] text-muted ml-auto"><span id="char-count">0</span>/1000</p>
+            </div>
+          </div>
+          <input type="text" id="honeypot" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2">
+            <span id="submit-label">Send Enquiry</span>
+            <svg id="submit-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <svg id="submit-spinner" class="hidden animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke-linecap="round"/></svg>
+          </button>
+          <p class="text-[12px] text-muted text-center mt-4">Delivery: secure mailto handoff to <strong>chitalid6@gmail.com</strong> + local enquiry log. Formspree-ready for upgrade.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid md:grid-cols-[1.3fr_1fr_1fr] gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-10 rounded-xl bg-emeraldbrand text-white flex items-center justify-center font-extrabold text-lg">D.</span>
+          <span><strong class="block font-jakarta font-extrabold tracking-tight">CHITALI DANIELS</strong><span class="block text-[12px] text-white/50">Sales & Marketing Professional</span></span>
+        </div>
+        <p class="text-[13.5px] text-white/55 leading-relaxed max-w-sm mb-2">Sales Strategy | Business Development | Digital Marketing</p>
+        <p class="text-[13.5px] text-white/55 flex items-center gap-1.5 mb-5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Nairobi, Kenya</p>
+        <div class="flex gap-2.5">
+          <a href="mailto:chitalid6@gmail.com" aria-label="Email Chitali" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+          <a href="tel:+254745814930" aria-label="Call Chitali" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+          <button onclick="handleLinkedIn()" aria-label="LinkedIn (coming soon)" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#0A66C2] flex items-center justify-center transition-all font-extrabold text-[15px]">in</button>
+          <button onclick="downloadCV()" aria-label="Download CV" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+        </div>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold uppercase tracking-wider text-white/40 mb-4">Navigate</p>
+        <ul class="space-y-2.5 text-[14px] text-white/70">
+          <li><a href="#about" class="hover:text-emerald-300 transition-colors">About Me</a></li>
+          <li><a href="#achievements" class="hover:text-emerald-300 transition-colors">Achievements</a></li>
+          <li><a href="#experience" class="hover:text-emerald-300 transition-colors">Experience</a></li>
+          <li><a href="#work" class="hover:text-emerald-300 transition-colors">Selected Work</a></li>
+          <li><a href="#services" class="hover:text-emerald-300 transition-colors">Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold uppercase tracking-wider text-white/40 mb-4">Get in Touch</p>
+        <ul class="space-y-2.5 text-[14px] text-white/70">
+          <li><a href="mailto:chitalid6@gmail.com" class="hover:text-emerald-300 transition-colors">chitalid6@gmail.com</a></li>
+          <li><a href="tel:+254745814930" class="hover:text-emerald-300 transition-colors">+254 745 814 930</a></li>
+          <li><button onclick="handleLinkedIn()" class="hover:text-emerald-300 transition-colors">LinkedIn — coming soon</button></li>
+          <li><a href="#contact" class="hover:text-emerald-300 transition-colors">Send an enquiry →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-white/45">
+      <p>© <span id="year">2026</span> Chitali Daniels. All rights reserved.</p>
+      <p class="flex items-center gap-2">Sales Strategy | Business Development | Digital Marketing
+        <span class="text-white/20">•</span>
+        <button onclick="openBuildNotes()" class="underline hover:text-emerald-300 transition-colors">Launch Checklist</button>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="to-top" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-xl bg-ink text-white shadow-card hidden items-center justify-center hover:bg-emeraldbrand transition-all" aria-label="Back to top">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<!-- Case Study Modal -->
+<div id="case-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6">
+  <div class="absolute inset-0 modal-backdrop" onclick="closeCase()"></div>
+  <div class="modal-panel relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-card">
+    <div id="case-header" class="p-7 sm:p-8 text-white relative overflow-hidden" style="background:#17212B">
+      <button onclick="closeCase()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-all" aria-label="Close case study">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <p id="case-org" class="text-[12px] font-bold uppercase tracking-wider opacity-70 mb-2"></p>
+      <h3 id="case-title" class="font-extrabold text-[24px] sm:text-[28px] tracking-tight pr-12"></h3>
+      <p id="case-focus" class="text-[13.5px] mt-2 opacity-75"></p>
+    </div>
+    <div class="p-7 sm:p-8 space-y-6">
+      <div><p class="text-[12px] font-bold uppercase tracking-wider text-emeraldbrand mb-2">Overview</p><p id="case-overview" class="text-[14.5px] text-ink/80 leading-relaxed"></p></div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-mist border border-line rounded-2xl p-5"><p class="text-[12px] font-bold uppercase tracking-wider text-ink/50 mb-2">Challenge</p><p id="case-challenge" class="text-[13.5px] text-ink/80 leading-relaxed"></p></div>
+        <div class="bg-mist border border-line rounded-2xl p-5"><p class="text-[12px] font-bold uppercase tracking-wider text-ink/50 mb-2">My Contribution</p><p id="case-contrib" class="text-[13.5px] text-ink/80 leading-relaxed"></p></div>
+      </div>
+      <div><p class="text-[12px] font-bold uppercase tracking-wider text-emeraldbrand mb-2">Strategy</p><p id="case-strategy" class="text-[14.5px] text-ink/80 leading-relaxed"></p></div>
+      <div class="bg-emeraldbrand/10 border border-emeraldbrand/25 rounded-2xl p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-2xl bg-emeraldbrand text-white flex items-center justify-center shrink-0 font-extrabold text-[20px]">✓</span>
+        <div><p class="text-[12px] font-bold uppercase tracking-wider text-emeraldbrand">Verified Result</p><p id="case-result" class="text-[15px] font-bold"></p></div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="#contact" onclick="closeCase()" class="btn-primary flex-1 py-3.5 rounded-xl font-semibold text-[14px] text-center">Discuss a Similar Project</a>
+        <button onclick="closeCase()" class="btn-outline flex-1 py-3.5 rounded-xl font-semibold text-[14px]">Back to Work</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Build Notes / Launch Checklist Modal -->
+<div id="build-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6">
+  <div class="absolute inset-0 modal-backdrop" onclick="closeBuildNotes()"></div>
+  <div class="modal-panel relative bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-card p-7 sm:p-9">
+    <button onclick="closeBuildNotes()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-mist border border-line flex items-center justify-center hover:border-emeraldbrand transition-all" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+    <p class="text-[12px] font-bold uppercase tracking-wider text-emeraldbrand mb-2">For Launch</p>
+    <h3 class="font-extrabold text-[24px] tracking-tight mb-6">Build Summary & Checklist</h3>
+    <div class="space-y-5 text-[14px] leading-relaxed">
+      <div class="bg-mist border border-line rounded-2xl p-5">
+        <p class="font-bold mb-1.5">1 · Contact form delivery method</p>
+        <p class="text-ink/70">Validated front-end form → opens the visitor's email app with a pre-addressed message to <strong>chitalid6@gmail.com</strong> (mailto handoff) + saves a local enquiry log. No paid backend. To upgrade: paste a Formspree endpoint into <code class="bg-white border border-line px-1.5 py-0.5 rounded text-[12.5px]">CONFIG.FORMSPREEE_ENDPOINT</code> in the script — the form will POST there first, with mailto as fallback.</p>
+      </div>
+      <div class="bg-mist border border-line rounded-2xl p-5">
+        <p class="font-bold mb-1.5">2 · Placeholders to replace before launch</p>
+        <ul class="text-ink/70 space-y-1.5 list-disc pl-5">
+          <li><strong>CV:</strong> button currently generates a clean PDF instantly. Upload final file as <code>chitali-daniels-cv.pdf</code> and set <code>CONFIG.CV_FILE_URL</code> — the button will prefer the file.</li>
+          <li><strong>LinkedIn:</strong> set <code>CONFIG.LINKEDIN_URL</code> to the real profile URL to activate all LinkedIn buttons.</li>
+          <li><strong>Portrait:</strong> hero shows a premium monogram (no fictional photo). Swap <code>.portrait-slot</code> inner card for a real <code>&lt;img&gt;</code>.</li>
+          <li><strong>Certifications:</strong> dashed placeholder only — add real certificates when supplied.</li>
+        </ul>
+      </div>
+      <div class="bg-mist border border-line rounded-2xl p-5">
+        <p class="font-bold mb-1.5">3 · Not implemented & why</p>
+        <ul class="text-ink/70 space-y-1.5 list-disc pl-5">
+          <li>No testimonials, screenshots, extra stats or endorsements — per brief, nothing invented.</li>
+          <li>No paid backend/email API — kept free & static-host friendly; every button works or shows a documented notice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+  <div class="absolute inset-0 modal-backdrop"></div>
+  <div class="modal-panel relative bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-card">
+    <span class="w-16 h-16 rounded-full bg-emeraldbrand/10 flex items-center justify-center mx-auto mb-5">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </span>
+    <h3 class="font-extrabold text-[22px] mb-2">Enquiry Ready to Send</h3>
+    <p class="text-[14px] text-muted mb-2">Your email app should now open with your message addressed to <strong class="text-ink">chitalid6@gmail.com</strong>.</p>
+    <p class="text-[13px] text-muted mb-6">Just press <strong>Send</strong> there — Chitali typically responds within one business day. A copy reference was saved on this device.</p>
+    <div class="flex gap-3">
+      <button onclick="closeSuccess()" class="btn-primary flex-1 py-3.5 rounded-xl font-semibold text-[14px]">Done</button>
+      <a href="tel:+254745814930" class="btn-outline flex-1 py-3.5 rounded-xl font-semibold text-[14px] text-center">Call Instead</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap" aria-live="polite"></div>
+
+<script>
+/* ================= CONFIG — EDIT BEFORE LAUNCH ================= */
+const CONFIG = {
+  LINKEDIN_URL: "https://www.linkedin.com/in/daniel-chitali-038124361/", // LinkedIn profile — activates all LinkedIn buttons
+  CV_FILE_URL: "",  // e.g. "chitali-daniels-cv.pdf" — if set, button downloads this file first
+  FORMSPREEE_ENDPOINT: "" // e.g. "https://formspree.io/f/xxxxabcd" — if set, form POSTs here
+};
+
+/* ================= CASE STUDY DATA (brief-faithful, nothing invented) ================= */
+const CASES = [
+  {
+    org: "Safaricom PLC", title: "Regional Lead Generation Campaign",
+    focus: "Focus: Sales Enablement • Regional Customer Acquisition",
+    color: "#17212B",
+    overview: "Supported targeted sales campaigns and regional customer acquisition initiatives at Safaricom PLC, contributing to pipeline growth across the region.",
+    challenge: "Reaching the right prospects efficiently across regional markets while keeping campaigns aligned with customer needs and compliance requirements.",
+    contrib: "Leveraged sales enablement strategies to support targeted campaigns, assisted with regional product activations, and participated in aligned contract discussions.",
+    strategy: "Targeted campaign support + regional activations + customer-aligned follow-through — practical, field-level execution focused on quality prospects.",
+    result: "50+ new leads generated through targeted campaigns."
+  },
+  {
+    org: "Drew Marketing Solutions", title: "Instagram Engagement & Brand Visibility",
+    focus: "Focus: Digital Marketing • Promotional Campaigns",
+    color: "#0F9D58",
+    overview: "Designed promotional campaigns for Drew Marketing Solutions aimed at improving visibility, engagement and customer acquisition on Instagram.",
+    challenge: "Standing out on a crowded social platform and converting passive followers into engaged, acquisition-ready audiences.",
+    contrib: "Designed promotional campaigns, supported digital initiatives and brand-visibility activities, and refined approach using collected customer feedback.",
+    strategy: "Promotional content planning + consistent visibility pushes + feedback-informed iteration to lift engagement sustainably.",
+    result: "10% increase in Instagram engagement."
+  },
+  {
+    org: "Safaricom PLC", title: "Customer Retention & Relationship Management",
+    focus: "Focus: Collections • Follow-ups • Client Retention",
+    color: "#2a3a4d",
+    overview: "Supported collections, follow-ups and relationship management at Safaricom PLC to encourage timely payments and strengthen long-term client loyalty.",
+    challenge: "Keeping clients engaged and payments on track without damaging trust — balancing firm follow-up with genuinely helpful service.",
+    contrib: "Supported collections and follow-ups, strengthened day-to-day client relationships, and ensured customer requirements stayed central.",
+    strategy: "Proactive follow-up cadence + service-first communication + retention-minded relationship management.",
+    result: "Client retention above 90%."
+  },
+  {
+    org: "Drew Marketing Solutions", title: "Audience Development & Promotional Campaigns",
+    focus: "Focus: Audience Growth • Outreach • Social Media",
+    color: "#0b6b3e",
+    overview: "Contributed to campaigns, outreach programmes and social media activities at Drew Marketing Solutions to grow and strengthen the audience.",
+    challenge: "Growing an engaged audience (not just follower counts) while keeping outreach relevant and brand visibility consistent.",
+    contrib: "Conducted outreach programmes, supported digital initiatives, maintained client relationships, and contributed to promotional campaign execution.",
+    strategy: "Outreach + social presence strengthening + promotional campaign support, guided by customer feedback.",
+    result: "15% growth in audience engagement."
+  }
+];
+
+/* ================= NAV / MENU / PROGRESS ================= */
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const iconOpen = document.getElementById('menu-icon-open');
+const iconClose = document.getElementById('menu-icon-close');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('hidden');
+  iconOpen.classList.toggle('hidden', !open);
+  iconClose.classList.toggle('hidden', open);
+  menuBtn.setAttribute('aria-expanded', String(!open));
+});
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+  mobileMenu.classList.add('hidden'); iconOpen.classList.remove('hidden'); iconClose.classList.add('hidden');
+}));
+
+const progressBar = document.getElementById('progress-bar');
+const toTop = document.getElementById('to-top');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  progressBar.style.transform = `scaleX(${pct})`;
+  if (h.scrollTop > 600) { toTop.classList.remove('hidden'); toTop.classList.add('flex'); }
+  else { toTop.classList.add('hidden'); toTop.classList.remove('flex'); }
+  highlightNav();
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+function highlightNav() {
+  const sections = ['about','achievements','experience','work','services','skills','contact'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 140) current = id;
+  });
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === current));
+}
+
+/* ================= REVEAL ON SCROLL ================= */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ================= ANIMATED COUNTERS ================= */
+function formatNum(n, comma) { return comma ? n.toLocaleString('en-US') : String(n); }
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    counterObs.unobserve(el);
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const comma = el.dataset.format === 'comma';
+    const dur = 1600, start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatNum(Math.round(target * eased), comma) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+/* ================= PORTFOLIO FILTER + MODAL ================= */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.className = 'filter-btn px-4 py-2.5 rounded-full bg-white border border-line text-ink/70 hover:border-emeraldbrand';
+    });
+    btn.className = 'filter-btn px-4 py-2.5 rounded-full bg-ink text-white';
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const show = f === 'all' || card.dataset.org === f;
+      card.style.display = show ? '' : 'none';
+      if (show) { card.classList.remove('visible'); requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('visible'))); }
+    });
+  });
+});
+function openCase(i) {
+  const c = CASES[i];
+  document.getElementById('case-org').textContent = c.org;
+  document.getElementById('case-title').textContent = c.title;
+  document.getElementById('case-focus').textContent = c.focus;
+  document.getElementById('case-overview').textContent = c.overview;
+  document.getElementById('case-challenge').textContent = c.challenge;
+  document.getElementById('case-contrib').textContent = c.contrib;
+  document.getElementById('case-strategy').textContent = c.strategy;
+  document.getElementById('case-result').textContent = c.result;
+  document.getElementById('case-header').style.background = c.color;
+  const m = document.getElementById('case-modal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+function closeCase() {
+  const m = document.getElementById('case-modal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCase(); closeBuildNotes(); closeSuccess(); } });
+
+function openBuildNotes() { const m = document.getElementById('build-modal'); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow='hidden'; }
+function closeBuildNotes() { const m = document.getElementById('build-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; }
+function closeSuccess() { const m = document.getElementById('success-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; }
+
+/* ================= SERVICE PREFILL ================= */
+function prefillService(service) {
+  const typeMap = { 'Digital Marketing Support': 'Freelance Project', 'Lead Generation and Customer Acquisition': 'Freelance Project', 'AI-Assisted Marketing': 'Freelance Project', 'Sales and Business Development': 'Business Partnership' };
+  const radios = document.querySelectorAll('input[name="enquiryType"]');
+  radios.forEach(r => { r.checked = (r.value === (typeMap[service] || 'Freelance Project')); });
+  document.getElementById('f-subject').value = `Freelance Enquiry — ${service}`;
+  document.getElementById('f-message').value = `Hi Chitali,\n\nI'm interested in your "${service}" service. Here's a bit about my goals:\n\n• Objective: \n• Timeline: \n• Budget range (optional): \n\nLooking forward to hearing from you.`;
+  updateCharCount();
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  toast('Service selected', `"${service}" has been added to the enquiry form.`, 'success');
+  setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 800);
+}
+
+/* ================= LINKEDIN PLACEHOLDER ================= */
+function handleLinkedIn() {
+  if (CONFIG.LINKEDIN_URL) { window.open(CONFIG.LINKEDIN_URL, '_blank', 'noopener'); return; }
+  toast('LinkedIn — coming soon', 'The LinkedIn profile URL will be added before launch. Please use email or phone for now.', 'info');
+}
+
+/* ================= COPY + TOAST ================= */
+function copyText(text, msg) {
+  navigator.clipboard.writeText(text).then(() => toast('Copied', msg, 'success'))
+    .catch(() => toast('Copy', 'Please copy manually: ' + text, 'info'));
+}
+function toast(title, message, type = 'success') {
+  const wrap = document.getElementById('toast-wrap');
+  const colors = { success: 'border-emeraldbrand/30', info: 'border-ink/20', error: 'border-red-300' };
+  const icons = {
+    success: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    info: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17212B" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    error: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+  };
+  const el = document.createElement('div');
+  el.className = `toast bg-white border ${colors[type]} shadow-card rounded-2xl p-4 flex gap-3 items-start`;
+  el.innerHTML = `<span class="shrink-0 mt-0.5">${icons[type]}</span><span><strong class="block text-[14px]">${title}</strong><span class="block text-[13px] text-muted mt-0.5">${message}</span></span>`;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.transition = 'all .4s ease'; el.style.opacity = '0'; el.style.transform = 'translateX(30px)'; setTimeout(() => el.remove(), 400); }, 4200);
+}
+
+/* ================= CONTACT FORM ================= */
+const form = document.getElementById('contact-form');
+const fName = document.getElementById('f-name');
+const fEmail = document.getElementById('f-email');
+const fSubject = document.getElementById('f-subject');
+const fMessage = document.getElementById('f-message');
+function updateCharCount() { document.getElementById('char-count').textContent = fMessage.value.length; }
+fMessage.addEventListener('input', updateCharCount);
+[fName, fEmail, fSubject, fMessage].forEach(f => f.addEventListener('input', () => {
+  f.classList.remove('input-error');
+  const err = f.parentElement.querySelector('.err'); if (err) err.classList.add('hidden');
+}));
+function setError(field, show) {
+  field.classList.toggle('input-error', show);
+  const err = field.parentElement.querySelector('.err'); if (err) err.classList.toggle('hidden', !show);
+  return !show;
+}
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (document.getElementById('honeypot').value) return; // spam trap
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim());
+  let valid = true;
+  valid = setError(fName, fName.value.trim().length < 2) && valid;
+  valid = setError(fEmail, !emailOk) && valid;
+  valid = setError(fSubject, fSubject.value.trim().length < 4) && valid;
+  valid = setError(fMessage, fMessage.value.trim().length < 20) && valid;
+  if (fMessage.value.length > 1000) { setError(fMessage, true); valid = false; }
+  if (!valid) { toast('Please review the form', 'Some fields need attention — highlighted in red.', 'error'); return; }
+
+  const enquiryType = (document.querySelector('input[name="enquiryType"]:checked') || {}).value || 'General Enquiry';
+  const btn = document.getElementById('submit-btn');
+  const label = document.getElementById('submit-label');
+  btn.disabled = true; btn.style.opacity = '.85';
+  document.getElementById('submit-arrow').classList.add('hidden');
+  document.getElementById('submit-spinner').classList.remove('hidden');
+  label.textContent = 'Preparing Enquiry...';
+
+  const payload = { name: fName.value.trim(), email: fEmail.value.trim(), subject: fSubject.value.trim(), message: fMessage.value.trim(), enquiryType, to: 'chitalid6@gmail.com', at: new Date().toISOString() };
+
+  // Try Formspree if configured
+  if (CONFIG.FORMSPREEE_ENDPOINT) {
+    try {
+      const res = await fetch(CONFIG.FORMSPREEE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      if (res.ok) {
+        saveEnquiry(payload);
+        finishSubmit(true, 'Enquiry sent successfully. Chitali will respond within one business day.');
+        return;
+      }
+    } catch (err) { /* fall through to mailto */ }
+  }
+
+  // Mailto fallback (always works, no backend)
+  try {
+    const subject = encodeURIComponent(`[${enquiryType}] ${payload.subject}`);
+    const body = encodeURIComponent(`Name: ${payload.name}\nEmail: ${payload.email}\nEnquiry Type: ${enquiryType}\n\nMessage:\n${payload.message}\n\n— Sent via chitalidaniels portfolio website`);
+    saveEnquiry(payload);
+    window.location.href = `mailto:chitalid6@gmail.com?subject=${subject}&body=${body}`;
+    setTimeout(() => {
+      finishSubmit(true);
+      const m = document.getElementById('success-modal');
+      m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }, 600);
+  } catch (err) {
+    finishSubmit(false);
+    toast('Something went wrong', 'Please email chitalid6@gmail.com directly or call +254 745 814 930.', 'error');
+  }
+});
+function saveEnquiry(payload) {
+  try {
+    const log = JSON.parse(localStorage.getItem('dc_enquiries') || '[]');
+    log.push(payload); localStorage.setItem('dc_enquiries', JSON.stringify(log));
+  } catch (e) {}
+}
+function finishSubmit(ok, msg) {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = false; btn.style.opacity = '1';
+  document.getElementById('submit-arrow').classList.remove('hidden');
+  document.getElementById('submit-spinner').classList.add('hidden');
+  document.getElementById('submit-label').textContent = 'Send Enquiry';
+  if (ok && msg) { toast('Enquiry sent', msg, 'success'); form.reset(); updateCharCount(); }
+  else if (ok) { form.reset(); updateCharCount(); }
+}
+
+/* ================= CV DOWNLOAD (file-first, jsPDF fallback) ================= */
+async function downloadCV() {
+  // 1) Prefer real uploaded file if configured
+  if (CONFIG.CV_FILE_URL) {
+    try {
+      const res = await fetch(CONFIG.CV_FILE_URL, { method: 'HEAD' });
+      if (res.ok) { const a = document.createElement('a'); a.href = CONFIG.CV_FILE_URL; a.download = 'chitali-daniels-cv.pdf'; document.body.appendChild(a); a.click(); a.remove(); return; }
+    } catch (e) { /* fall through to generated PDF */ }
+  }
+  // 2) Generate a clean, brief-faithful CV PDF client-side (never a broken button)
+  try {
+    toast('Preparing CV', 'Generating Chitali Daniels’ CV as PDF...', 'info');
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const W = 595, M = 48;
+    let y = 0;
+    // Header band
+    doc.setFillColor(23, 33, 43); doc.rect(0, 0, W, 150, 'F');
+    doc.setFillColor(15, 157, 88); doc.rect(0, 150, W, 6, 'F');
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(28);
+    doc.text('CHITALI DANIELS', M, 62);
+    doc.setFontSize(11); doc.setTextColor(52, 211, 153); doc.setFont('helvetica', 'bold');
+    doc.text('SALES & MARKETING PROFESSIONAL  |  NAIROBI, KENYA', M, 86);
+    doc.setFontSize(9.5); doc.setTextColor(220, 228, 235); doc.setFont('helvetica', 'normal');
+    doc.text('Sales Strategy  |  Business Development  |  Digital Marketing  |  Lead Generation', M, 106);
+    doc.text('chitalid6@gmail.com   |   +254 745 814 930   |   Nairobi, Kenya', M, 124);
+    y = 190;
+    const section = (title) => {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 157, 88);
+      doc.text(title.toUpperCase(), M, y); y += 6;
+      doc.setDrawColor(230, 235, 240); doc.setLineWidth(1); doc.line(M, y, W - M, y); y += 16;
+    };
+    const body = (text, size = 9.5) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(size); doc.setTextColor(60, 70, 82);
+      const lines = doc.splitTextToSize(text, W - M * 2);
+      doc.text(lines, M, y); y += lines.length * 13.5 + 6;
+    };
+    const bullet = (text) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(60, 70, 82);
+      doc.setTextColor(15, 157, 88); doc.text('\u2022', M, y);
+      doc.setTextColor(60, 70, 82);
+      const lines = doc.splitTextToSize(text, W - M * 2 - 14);
+      doc.text(lines, M + 14, y); y += lines.length * 13.5 + 3;
+    };
+    const jobHead = (role, org, date) => {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(23, 33, 43);
+      doc.text(role, M, y);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(120, 130, 142);
+      doc.text(date, W - M - doc.getTextWidth(date), y); y += 14;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(15, 157, 88);
+      doc.text(org, M, y); y += 15;
+    };
+    section('Profile');
+    body('Sales and Marketing professional experienced in customer acquisition, market analysis, sales enablement, digital marketing, business development and client relationship management, having worked with Safaricom PLC and Drew Marketing Solutions. Combines strategic thinking, communication, market understanding and technology to create practical growth solutions.');
+    section('Key Achievements');
+    bullet('50+ qualified leads generated through targeted sales campaigns.');
+    bullet('90%+ client retention through service and relationship management.');
+    bullet('1,000+ clients reached through marketing campaigns, boosting visibility and sales.');
+    bullet('10% increase in Instagram engagement through promotional campaigns.');
+    bullet('15% growth in audience engagement through strengthened social media presence.');
+    bullet('Consistently exceeded monthly sales targets through customer-focused sales strategies.');
+    y += 6;
+    section('Professional Experience');
+    jobHead('Sales and Marketing Personnel', 'DREW MARKETING SOLUTIONS — Nairobi, Kenya', 'Jan 2021 – Present');
+    bullet('Designed promotional campaigns that increased Instagram engagement by 10%.');
+    bullet('Conducted outreach programmes expanding the customer base and supporting business development.');
+    bullet('Collected customer feedback to improve marketing strategies.');
+    bullet('Built and maintained client relationships encouraging repeat business.');
+    bullet('Supported digital initiatives and brand visibility, contributing to 15% audience engagement growth.');
+    y += 6;
+    jobHead('Sales and Marketing Personnel', 'SAFARICOM PLC — Nairobi, Kenya', 'Jun 2022 – Dec 2023');
+    bullet('Leveraged sales enablement strategies to generate 50+ new leads through targeted campaigns.');
+    bullet('Supported collections and follow-ups to encourage timely payments and strengthen retention.');
+    bullet('Developed and executed marketing strategies improving brand presence and regional growth.');
+    bullet('Participated in contract negotiations aligned with customer requirements and compliance.');
+    bullet('Organised regional product activations supporting market expansion and engagement.');
+    y += 6;
+    if (y > 700) { doc.addPage(); y = 60; }
+    section('Skills');
+    body('Sales: Sales Strategy & Target Achievement, Lead Generation, Business Development, Market Expansion, Customer Acquisition.  Marketing: Social Media Marketing, Digital Campaigns, Promotional Content, Market Research, Brand Visibility, Audience Engagement.  Relationships: CRM, Proposal Writing, Negotiation, Customer Retention, Strategic Planning.  Tools: Excel, Word, PowerPoint, AI-Assisted Content Creation, CRM Tools.  Languages: English (Fluent), Swahili (Fluent).', 9);
+    section('Education');
+    body('Bachelor of Commerce, Sales and Marketing — Kenya College of Accountancy University.   Diploma, Entrepreneurship Development — The Nairobi National Polytechnic.');
+    doc.setFontSize(8); doc.setTextColor(150, 160, 170);
+    doc.text('Generated from chitalidaniels portfolio — final formatted CV (chitali-daniels-cv.pdf) to be supplied before launch.', M, 815);
+    doc.save('chitali-daniels-cv.pdf');
+    toast('CV downloaded', 'chitali-daniels-cv.pdf saved to your device.', 'success');
+  } catch (err) {
+    toast('Download issue', 'Please email chitalid6@gmail.com to request the CV directly.', 'error');
+  }
+}
+
+/* ================= MISC ================= */
+document.getElementById('year').textContent = new Date().getFullYear();
+highlightNav();
+</script>
+</body>
+</html>
