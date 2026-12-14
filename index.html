@@ -2,18 +2,10 @@
 <html lang="en">
 <head>
 <!--
-BUILD SUMMARY — CHITALI DANIELS PORTFOLIO
-(1) CONTACT FORM DELIVERY METHOD: Client-side validated form with mailto: fallback to chitalid6@gmail.com + localStorage enquiry log. Ready to connect to Formspree/EmailJS by pasting endpoint in CONFIG.FORMSPREEE_ENDPOINT (see script). No backend required, no paid service. Validation + success/error toasts included.
-(2) PLACEHOLDERS TO REPLACE BEFORE LAUNCH:
-  - CV: Button generates a clean PDF via jsPDF now; replace with final file at /chitali-daniels-cv.pdf by setting CONFIG.CV_FILE_URL (script will prefer file if exists).
-  - LinkedIn: CONFIG.LINKEDIN_URL is set — all LinkedIn buttons open the live profile.
-  - Portrait: Real portrait served from /assets/portrait.jpg in the hero .portrait-slot card.
-  - Certifications: Placeholder hidden from public (kept as commented-out block). Restore with real certs when supplied.
-(3) NOT IMPLEMENTED / WHY:
-  - No fake testimonials, screenshots, stats or endorsements (per brief: invent nothing).
-  - No backend database (kept free/static-friendly; Formspree-ready instead).
-  - No dark mode (kept to minimalist light premium brief).
+Chitali Daniels — Sales & Marketing portfolio. Single-file static site.
+Contact form opens the visitor's email app pre-addressed to chitalid6@gmail.com.
 -->
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chitali Daniels — Sales & Marketing Professional in Nairobi, Kenya</title>
@@ -501,7 +493,6 @@ tailwind.config = {
           <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1.5 rounded-full backdrop-blur">Safaricom PLC</span>
           <span class="absolute top-4 right-4 text-[11px] font-bold bg-emeraldbrand text-white px-3 py-1.5 rounded-full">50+ New Leads</span>
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0F9D58" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
-          <span class="absolute bottom-3 right-4 text-[11px] text-white/50 font-medium">Visual placeholder — no screenshot fabricated</span>
         </div>
         <div class="p-6 sm:p-7">
           <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Sales Enablement • Lead Generation</p>
@@ -519,7 +510,6 @@ tailwind.config = {
           <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-1.5 rounded-full backdrop-blur">Drew Marketing Solutions</span>
           <span class="absolute top-4 right-4 text-[11px] font-bold bg-ink text-white px-3 py-1.5 rounded-full">+10% Engagement</span>
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          <span class="absolute bottom-3 right-4 text-[11px] text-white/60 font-medium">Visual placeholder — no screenshot fabricated</span>
         </div>
         <div class="p-6 sm:p-7">
           <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Digital Marketing • Social Media</p>
@@ -537,7 +527,6 @@ tailwind.config = {
           <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white px-3 py-1.5 rounded-full backdrop-blur">Safaricom PLC</span>
           <span class="absolute top-4 right-4 text-[11px] font-bold bg-white text-ink px-3 py-1.5 rounded-full">90%+ Retention</span>
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="absolute bottom-3 right-4 text-[11px] text-white/50 font-medium">Visual placeholder — no screenshot fabricated</span>
         </div>
         <div class="p-6 sm:p-7">
           <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Collections • Retention • CRM</p>
@@ -555,7 +544,6 @@ tailwind.config = {
           <span class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider bg-white/20 text-white px-3 py-1.5 rounded-full backdrop-blur">Drew Marketing Solutions</span>
           <span class="absolute top-4 right-4 text-[11px] font-bold bg-white text-emeraldbrand px-3 py-1.5 rounded-full">+15% Growth</span>
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          <span class="absolute bottom-3 right-4 text-[11px] text-white/60 font-medium">Visual placeholder — no screenshot fabricated</span>
         </div>
         <div class="p-6 sm:p-7">
           <p class="text-[12px] font-bold text-emeraldbrand uppercase tracking-wider mb-2">Audience Growth • Campaigns</p>
@@ -848,7 +836,6 @@ tailwind.config = {
             <svg id="submit-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             <svg id="submit-spinner" class="hidden animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke-linecap="round"/></svg>
           </button>
-          <p class="text-[12px] text-muted text-center mt-4">Delivery: secure mailto handoff to <strong>chitalid6@gmail.com</strong> + local enquiry log. Formspree-ready for upgrade.</p>
         </form>
       </div>
     </div>
@@ -945,7 +932,7 @@ tailwind.config = {
     </span>
     <h3 class="font-extrabold text-[22px] mb-2">Enquiry Ready to Send</h3>
     <p class="text-[14px] text-muted mb-2">Your email app should now open with your message addressed to <strong class="text-ink">chitalid6@gmail.com</strong>.</p>
-    <p class="text-[13px] text-muted mb-6">Just press <strong>Send</strong> there — Chitali typically responds within one business day. A copy reference was saved on this device.</p>
+    <p class="text-[13px] text-muted mb-6">Just press <strong>Send</strong> there — Chitali typically responds within one business day.</p>
     <div class="flex gap-3">
       <button onclick="closeSuccess()" class="btn-primary flex-1 py-3.5 rounded-xl font-semibold text-[14px]">Done</button>
       <a href="tel:+254745814930" class="btn-outline flex-1 py-3.5 rounded-xl font-semibold text-[14px] text-center">Call Instead</a>
@@ -956,14 +943,14 @@ tailwind.config = {
 <div id="toast-wrap" aria-live="polite"></div>
 
 <script>
-/* ================= CONFIG — EDIT BEFORE LAUNCH ================= */
+/* ================= SITE CONFIGURATION ================= */
 const CONFIG = {
   LINKEDIN_URL: "https://www.linkedin.com/in/daniel-chitali-038124361/", // LinkedIn profile — activates all LinkedIn buttons
   CV_FILE_URL: "",  // e.g. "chitali-daniels-cv.pdf" — if set, button downloads this file first
   FORMSPREEE_ENDPOINT: "" // e.g. "https://formspree.io/f/xxxxabcd" — if set, form POSTs here
 };
 
-/* ================= CASE STUDY DATA (brief-faithful, nothing invented) ================= */
+/* ================= CASE STUDY DATA ================= */
 const CASES = [
   {
     org: "Safaricom PLC", title: "Regional Lead Generation Campaign",
@@ -1189,7 +1176,7 @@ form.addEventListener('submit', async (e) => {
 
   const payload = { name: fName.value.trim(), email: fEmail.value.trim(), subject: fSubject.value.trim(), message: fMessage.value.trim(), enquiryType, to: 'chitalid6@gmail.com', at: new Date().toISOString() };
 
-  // Try Formspree if configured
+  // Optional: submit via form-delivery service if configured above
   if (CONFIG.FORMSPREEE_ENDPOINT) {
     try {
       const res = await fetch(CONFIG.FORMSPREEE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
@@ -1316,7 +1303,7 @@ async function downloadCV() {
     section('Education');
     body('Bachelor of Commerce, Sales and Marketing — KCA University.   Diploma, Entrepreneurship Development — The Nairobi National Polytechnic.');
     doc.setFontSize(8); doc.setTextColor(150, 160, 170);
-    doc.text('Generated from chitalidaniels portfolio — final formatted CV (chitali-daniels-cv.pdf) to be supplied before launch.', M, 815);
+    doc.text('Generated from the chitalidaniels portfolio website.', M, 815);
     doc.save('chitali-daniels-cv.pdf');
     toast('CV downloaded', 'chitali-daniels-cv.pdf saved to your device.', 'success');
   } catch (err) {
