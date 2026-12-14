@@ -8,7 +8,7 @@ BUILD SUMMARY — CHITALI DANIELS PORTFOLIO
   - CV: Button generates a clean PDF via jsPDF now; replace with final file at /chitali-daniels-cv.pdf by setting CONFIG.CV_FILE_URL (script will prefer file if exists).
   - LinkedIn: CONFIG.LINKEDIN_URL is set — all LinkedIn buttons open the live profile.
   - Portrait: Real portrait served from /assets/portrait.jpg in the hero .portrait-slot card.
-  - Certifications: Dashed editable placeholder only (Salesforce/HubSpot examples). Add real certs when supplied.
+  - Certifications: Placeholder hidden from public (kept as commented-out block). Restore with real certs when supplied.
 (3) NOT IMPLEMENTED / WHY:
   - No fake testimonials, screenshots, stats or endorsements (per brief: invent nothing).
   - No backend database (kept free/static-friendly; Formspree-ready instead).
@@ -743,6 +743,7 @@ tailwind.config = {
         <p class="text-[14px] text-muted">The Nairobi National Polytechnic</p>
       </div>
     </div>
+    <!-- Certifications: hidden from public until real certificates are supplied. Restore this block when ready:
     <div class="reveal border-2 border-dashed border-line rounded-3xl p-7 sm:p-8 text-center bg-white">
       <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-mist border border-line text-muted px-3.5 py-1.5 rounded-full mb-4">Editable Placeholder — Future Certifications</span>
       <h3 class="font-extrabold text-[18px] mb-2">Professional Certifications</h3>
@@ -752,6 +753,8 @@ tailwind.config = {
         <span class="text-[12.5px] font-semibold border border-dashed border-muted/40 text-muted px-4 py-2 rounded-full">e.g. HubSpot — pending</span>
       </div>
     </div>
+    -->
+
   </div>
 </section>
 
