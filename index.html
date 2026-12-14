@@ -6,8 +6,8 @@ BUILD SUMMARY — CHITALI DANIELS PORTFOLIO
 (1) CONTACT FORM DELIVERY METHOD: Client-side validated form with mailto: fallback to chitalid6@gmail.com + localStorage enquiry log. Ready to connect to Formspree/EmailJS by pasting endpoint in CONFIG.FORMSPREEE_ENDPOINT (see script). No backend required, no paid service. Validation + success/error toasts included.
 (2) PLACEHOLDERS TO REPLACE BEFORE LAUNCH:
   - CV: Button generates a clean PDF via jsPDF now; replace with final file at /chitali-daniels-cv.pdf by setting CONFIG.CV_FILE_URL (script will prefer file if exists).
-  - LinkedIn: CONFIG.LINKEDIN_URL is empty → buttons show documented toast. Paste real URL to activate.
-  - Portrait: Hero uses premium monogram placeholder (no fictional photo generated). Replace .portrait-slot with real portrait <img>.
+  - LinkedIn: CONFIG.LINKEDIN_URL is set — all LinkedIn buttons open the live profile.
+  - Portrait: Real portrait served from /assets/portrait.jpg in the hero .portrait-slot card.
   - Certifications: Dashed editable placeholder only (Salesforce/HubSpot examples). Add real certs when supplied.
 (3) NOT IMPLEMENTED / WHY:
   - No fake testimonials, screenshots, stats or endorsements (per brief: invent nothing).
@@ -248,14 +248,8 @@ tailwind.config = {
       <div class="absolute inset-0 dot-pattern rounded-3xl opacity-60 translate-x-4 translate-y-4"></div>
       <div class="portrait-slot relative bg-white border border-line rounded-3xl shadow-card overflow-hidden">
         <div class="h-2 bg-gradient-to-r from-emeraldbrand via-emeraldbrand to-ink"></div>
+        <img src="assets/portrait.jpg" alt="Portrait of Chitali Daniels" class="w-full aspect-[4/5] object-cover" loading="eager">
         <div class="p-7 sm:p-8">
-          <div class="flex items-start justify-between mb-6">
-            <div class="w-[92px] h-[92px] rounded-2xl bg-ink text-white flex items-center justify-center font-jakarta font-extrabold text-[34px] tracking-tight relative overflow-hidden">
-              <span class="absolute inset-0 opacity-20" style="background:radial-gradient(circle at 30% 20%, #0F9D58 0, transparent 60%), radial-gradient(circle at 80% 90%, #0F9D58 0, transparent 50%)"></span>
-              <span class="relative">C<span class="text-emeraldbrand">D</span></span>
-            </div>
-            <span class="text-[11px] font-bold tracking-wider uppercase bg-mist border border-line px-3 py-1.5 rounded-full text-muted">Portrait • Coming soon</span>
-          </div>
           <h3 class="font-extrabold text-[22px] tracking-tight">Chitali Daniels</h3>
           <p class="text-[13.5px] text-emeraldbrand font-semibold mb-1">Sales & Marketing Professional</p>
           <p class="text-[13px] text-muted flex items-center gap-1.5 mb-6">
@@ -740,7 +734,7 @@ tailwind.config = {
         <span class="w-12 h-12 rounded-2xl bg-ink text-white flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
         <h3 class="font-extrabold text-[18px] mb-1">Bachelor of Commerce</h3>
         <p class="text-[14px] font-semibold text-emeraldbrand mb-2">Sales and Marketing</p>
-        <p class="text-[14px] text-muted">Kenya College of Accountancy University</p>
+        <p class="text-[14px] text-muted">KCA University</p>
       </div>
       <div class="reveal reveal-delay-1 bg-mist border border-line rounded-3xl p-7 card-hover">
         <span class="w-12 h-12 rounded-2xl bg-emeraldbrand text-white flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13l1.5 8-5-3-5 3 1.5-8"/></svg></span>
@@ -788,7 +782,7 @@ tailwind.config = {
             </a>
             <button onclick="handleLinkedIn()" class="w-full flex items-center gap-3.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all text-left">
               <span class="w-10 h-10 rounded-xl bg-[#0A66C2] flex items-center justify-center shrink-0 font-extrabold text-[17px]">in</span>
-              <span class="flex-1"><span class="block text-[11.5px] text-white/50 font-semibold uppercase tracking-wider">LinkedIn</span><span class="block text-[14.5px] font-semibold">Connect on LinkedIn <span class="text-[11px] font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full ml-1">URL coming soon</span></span></span>
+              <span class="flex-1"><span class="block text-[11.5px] text-white/50 font-semibold uppercase tracking-wider">LinkedIn</span><span class="block text-[14.5px] font-semibold">Connect on LinkedIn</span></span>
             </button>
           </div>
           <div class="flex gap-2.5 mt-4 relative">
@@ -872,7 +866,7 @@ tailwind.config = {
         <div class="flex gap-2.5">
           <a href="mailto:chitalid6@gmail.com" aria-label="Email Chitali" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
           <a href="tel:+254745814930" aria-label="Call Chitali" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-          <button onclick="handleLinkedIn()" aria-label="LinkedIn (coming soon)" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#0A66C2] flex items-center justify-center transition-all font-extrabold text-[15px]">in</button>
+          <button onclick="handleLinkedIn()" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#0A66C2] flex items-center justify-center transition-all font-extrabold text-[15px]">in</button>
           <button onclick="downloadCV()" aria-label="Download CV" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emeraldbrand flex items-center justify-center transition-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
         </div>
       </div>
@@ -891,17 +885,14 @@ tailwind.config = {
         <ul class="space-y-2.5 text-[14px] text-white/70">
           <li><a href="mailto:chitalid6@gmail.com" class="hover:text-emerald-300 transition-colors">chitalid6@gmail.com</a></li>
           <li><a href="tel:+254745814930" class="hover:text-emerald-300 transition-colors">+254 745 814 930</a></li>
-          <li><button onclick="handleLinkedIn()" class="hover:text-emerald-300 transition-colors">LinkedIn — coming soon</button></li>
+          <li><button onclick="handleLinkedIn()" class="hover:text-emerald-300 transition-colors">LinkedIn</button></li>
           <li><a href="#contact" class="hover:text-emerald-300 transition-colors">Send an enquiry →</a></li>
         </ul>
       </div>
     </div>
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-white/45">
       <p>© <span id="year">2026</span> Chitali Daniels. All rights reserved.</p>
-      <p class="flex items-center gap-2">Sales Strategy | Business Development | Digital Marketing
-        <span class="text-white/20">•</span>
-        <button onclick="openBuildNotes()" class="underline hover:text-emerald-300 transition-colors">Launch Checklist</button>
-      </p>
+      <p>Sales Strategy | Business Development | Digital Marketing</p>
     </div>
   </div>
 </footer>
@@ -937,40 +928,6 @@ tailwind.config = {
       <div class="flex flex-col sm:flex-row gap-3">
         <a href="#contact" onclick="closeCase()" class="btn-primary flex-1 py-3.5 rounded-xl font-semibold text-[14px] text-center">Discuss a Similar Project</a>
         <button onclick="closeCase()" class="btn-outline flex-1 py-3.5 rounded-xl font-semibold text-[14px]">Back to Work</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Build Notes / Launch Checklist Modal -->
-<div id="build-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6">
-  <div class="absolute inset-0 modal-backdrop" onclick="closeBuildNotes()"></div>
-  <div class="modal-panel relative bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto no-scrollbar shadow-card p-7 sm:p-9">
-    <button onclick="closeBuildNotes()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-mist border border-line flex items-center justify-center hover:border-emeraldbrand transition-all" aria-label="Close">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-    </button>
-    <p class="text-[12px] font-bold uppercase tracking-wider text-emeraldbrand mb-2">For Launch</p>
-    <h3 class="font-extrabold text-[24px] tracking-tight mb-6">Build Summary & Checklist</h3>
-    <div class="space-y-5 text-[14px] leading-relaxed">
-      <div class="bg-mist border border-line rounded-2xl p-5">
-        <p class="font-bold mb-1.5">1 · Contact form delivery method</p>
-        <p class="text-ink/70">Validated front-end form → opens the visitor's email app with a pre-addressed message to <strong>chitalid6@gmail.com</strong> (mailto handoff) + saves a local enquiry log. No paid backend. To upgrade: paste a Formspree endpoint into <code class="bg-white border border-line px-1.5 py-0.5 rounded text-[12.5px]">CONFIG.FORMSPREEE_ENDPOINT</code> in the script — the form will POST there first, with mailto as fallback.</p>
-      </div>
-      <div class="bg-mist border border-line rounded-2xl p-5">
-        <p class="font-bold mb-1.5">2 · Placeholders to replace before launch</p>
-        <ul class="text-ink/70 space-y-1.5 list-disc pl-5">
-          <li><strong>CV:</strong> button currently generates a clean PDF instantly. Upload final file as <code>chitali-daniels-cv.pdf</code> and set <code>CONFIG.CV_FILE_URL</code> — the button will prefer the file.</li>
-          <li><strong>LinkedIn:</strong> set <code>CONFIG.LINKEDIN_URL</code> to the real profile URL to activate all LinkedIn buttons.</li>
-          <li><strong>Portrait:</strong> hero shows a premium monogram (no fictional photo). Swap <code>.portrait-slot</code> inner card for a real <code>&lt;img&gt;</code>.</li>
-          <li><strong>Certifications:</strong> dashed placeholder only — add real certificates when supplied.</li>
-        </ul>
-      </div>
-      <div class="bg-mist border border-line rounded-2xl p-5">
-        <p class="font-bold mb-1.5">3 · Not implemented & why</p>
-        <ul class="text-ink/70 space-y-1.5 list-disc pl-5">
-          <li>No testimonials, screenshots, extra stats or endorsements — per brief, nothing invented.</li>
-          <li>No paid backend/email API — kept free & static-host friendly; every button works or shows a documented notice.</li>
-        </ul>
       </div>
     </div>
   </div>
@@ -1147,10 +1104,8 @@ function closeCase() {
   m.classList.add('hidden'); m.classList.remove('flex');
   document.body.style.overflow = '';
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCase(); closeBuildNotes(); closeSuccess(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCase(); closeSuccess(); } });
 
-function openBuildNotes() { const m = document.getElementById('build-modal'); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow='hidden'; }
-function closeBuildNotes() { const m = document.getElementById('build-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; }
 function closeSuccess() { const m = document.getElementById('success-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.body.style.overflow=''; }
 
 /* ================= SERVICE PREFILL ================= */
@@ -1166,10 +1121,10 @@ function prefillService(service) {
   setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 800);
 }
 
-/* ================= LINKEDIN PLACEHOLDER ================= */
+/* ================= LINKEDIN ================= */
 function handleLinkedIn() {
   if (CONFIG.LINKEDIN_URL) { window.open(CONFIG.LINKEDIN_URL, '_blank', 'noopener'); return; }
-  toast('LinkedIn — coming soon', 'The LinkedIn profile URL will be added before launch. Please use email or phone for now.', 'info');
+  toast('LinkedIn unavailable', 'Please email chitalid6@gmail.com or call +254 745 814 930 instead.', 'info');
 }
 
 /* ================= COPY + TOAST ================= */
@@ -1356,7 +1311,7 @@ async function downloadCV() {
     section('Skills');
     body('Sales: Sales Strategy & Target Achievement, Lead Generation, Business Development, Market Expansion, Customer Acquisition.  Marketing: Social Media Marketing, Digital Campaigns, Promotional Content, Market Research, Brand Visibility, Audience Engagement.  Relationships: CRM, Proposal Writing, Negotiation, Customer Retention, Strategic Planning.  Tools: Excel, Word, PowerPoint, AI-Assisted Content Creation, CRM Tools.  Languages: English (Fluent), Swahili (Fluent).', 9);
     section('Education');
-    body('Bachelor of Commerce, Sales and Marketing — Kenya College of Accountancy University.   Diploma, Entrepreneurship Development — The Nairobi National Polytechnic.');
+    body('Bachelor of Commerce, Sales and Marketing — KCA University.   Diploma, Entrepreneurship Development — The Nairobi National Polytechnic.');
     doc.setFontSize(8); doc.setTextColor(150, 160, 170);
     doc.text('Generated from chitalidaniels portfolio — final formatted CV (chitali-daniels-cv.pdf) to be supplied before launch.', M, 815);
     doc.save('chitali-daniels-cv.pdf');
