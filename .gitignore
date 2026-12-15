@@ -1,0 +1,6 @@
+.venv/
+google_drive/
+build/
+output/
+frames_tmp/
+*.tmp
